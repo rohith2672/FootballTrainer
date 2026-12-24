@@ -1,6 +1,7 @@
 """In-process caches derived from finished-match history.
 
-* History (TTL 300 s) plus its Elo replay and a lazily derived
+* History (TTL ``HISTORY_CACHE_TTL_SECONDS``, default 300 s) plus its
+  Elo replay and a lazily derived
   ``team_stats.HistoryIndex`` (long frame, known teams, league map, ratings).
   Shared by ``/upcoming`` and the team endpoints. One entry for the whole
   process, guarded by a lock: concurrent requests after expiry share one DB
@@ -14,6 +15,9 @@
 ``invalidate()`` drops everything.
 """
 import copy
+import logging
+import math
+import os
 import threading
 import time
 from typing import Any, Optional
@@ -22,7 +26,28 @@ import pandas as pd
 
 from src.api import store, team_stats
 
-TTL_SECONDS = 300.0
+logger = logging.getLogger(__name__)
+
+DEFAULT_TTL_SECONDS = 300.0
+
+
+def _ttl_from_env() -> float:
+    """HISTORY_CACHE_TTL_SECONDS; unset, blank or unusable values give the default."""
+    raw = os.getenv("HISTORY_CACHE_TTL_SECONDS", "").strip()
+    if not raw:
+        return DEFAULT_TTL_SECONDS
+    try:
+        value = float(raw)
+    except ValueError:
+        value = math.nan
+    if not math.isfinite(value) or value <= 0:
+        logger.warning("Ignoring HISTORY_CACHE_TTL_SECONDS=%r (need a positive number); using %g",
+                       raw, DEFAULT_TTL_SECONDS)
+        return DEFAULT_TTL_SECONDS
+    return value
+
+
+TTL_SECONDS = _ttl_from_env()  # read once at import; patched by tests
 FIXTURE_TTL_SECONDS = 120.0
 FIXTURE_UNAVAILABLE_TTL_SECONDS = 30.0
 _now = time.monotonic          # patched by tests

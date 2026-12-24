@@ -129,6 +129,12 @@ Query params: `league` (optional), `weeks` (default 26).
   after the result is known. When there are none yet, `n_settled` is 0, metric
   fields are `null`, and `backtest` is still returned so the UI can show it.
 
+## `GET /livez`
+
+`200 {"status": "ok"}` whenever the process is up. Touches no database, model or
+upstream, so hosts can poll it without waking a sleeping database. Use `/health`
+for readiness.
+
 ## `GET /health`
 
 ```json

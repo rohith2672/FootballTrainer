@@ -14,7 +14,7 @@ class Base(DeclarativeBase):
 
 
 if DATABASE_URL:
-    engine = create_engine(sqlalchemy_url(DATABASE_URL))
+    engine = create_engine(sqlalchemy_url(DATABASE_URL), pool_pre_ping=True)
     SessionLocal = sessionmaker(bind=engine)
 else:
     engine = None

@@ -148,8 +148,14 @@ def predict(request: PredictRequest, req: Request, db: Session = Depends(get_db)
 
 
 # ---------------------------------------------------------------------------
-# /health, /teams
+# /livez, /health, /teams
 # ---------------------------------------------------------------------------
+@app.get("/livez")
+async def livez():
+    """Liveness for the host's health check; touches no DB, model or upstream (unlike /health)."""
+    return {"status": "ok"}
+
+
 @app.get("/health")
 def health(request: Request):
     state = _state(request)
