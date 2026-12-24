@@ -1,0 +1,34 @@
+# Applies to both Dockerfile and Dockerfile.serve (same build context).
+
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# VCS, editors, local environments
+.git
+.claude
+.venv
+venv
+env
+
+# Local data and experiment tracking (compose bind-mounts ./data)
+data
+mlruns
+mlflow.db
+
+# Not part of either Python image (frontend has its own build context)
+frontend
+tests
+notebooks
+docs
+**/node_modules
+
+# Caches
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.coverage
+**/htmlcov

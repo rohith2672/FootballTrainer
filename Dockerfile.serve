@@ -1,0 +1,30 @@
+# Serving image for the FastAPI service only (Render free tier, 512 MB).
+# Training and local development use the separate Dockerfile.
+FROM python:3.11-slim
+
+ENV PYTHONPATH=/app \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# No apt packages: the xgboost-cpu and scikit-learn wheels bundle libgomp.
+COPY requirements-serve.txt .
+RUN pip install --no-cache-dir --disable-pip-version-check -r requirements-serve.txt
+
+# Code stays root-owned, so the app user can read but not modify it.
+COPY alembic.ini .
+COPY alembic ./alembic
+COPY src ./src
+
+# Byte-compile now: the non-root user cannot write caches at runtime.
+RUN python -m compileall -q src alembic \
+    && useradd --system --no-create-home app
+
+USER app
+
+EXPOSE 8000
+
+# No migrations here; a scheduled job runs `alembic upgrade head`.
+# `exec` makes uvicorn PID 1 so it receives SIGTERM. The shell expands $PORT.
+# One worker is explicit so WEB_CONCURRENCY cannot multiply memory use.
+CMD ["sh", "-c", "exec uvicorn src.api.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

@@ -1,0 +1,56 @@
+# Runtime dependencies of the API, ingestion, news, features and Alembic, used by
+# Dockerfile.serve and the scheduled GitHub Actions jobs. Training, evaluation and
+# test packages live in requirements.txt. Do not install both files into one
+# environment: xgboost and xgboost-cpu both provide the `xgboost` package.
+# Versions are exact so the image and the jobs match the tested environment.
+
+# Model runtime. src/model/artifacts/best_model.pkl is a pickled XGBClassifier:
+# keep these in step with the environment that trained it, and retrain/re-test
+# before bumping. xgboost-cpu is the same `import xgboost` without the CUDA
+# dependency of the Linux xgboost wheel.
+xgboost-cpu==3.2.0
+scikit-learn==1.9.1
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.17.1
+
+# API
+fastapi==0.143.1
+uvicorn==0.54.0
+pydantic==2.14.1
+
+# Database and migrations
+SQLAlchemy==2.1.4
+psycopg2-binary==2.9.13
+alembic==1.20.0
+python-dotenv==1.2.4
+
+# HTTP, news feed, time zones
+requests==2.34.2
+defusedxml==0.7.1
+tzdata==2026.5
+
+# Transitive dependencies, pinned to the same tested environment so image builds
+# do not pick up newer releases on their own.
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+certifi==2026.7.22
+charset-normalizer==3.5.2
+click==8.5.0
+cloudpickle==3.1.2
+h11==0.16.0
+idna==3.20
+joblib==1.6.0
+Mako==1.4.3
+MarkupSafe==3.0.4
+narwhals==2.27.1
+opentelemetry-api==1.45.1
+pydantic_core==2.50.1
+python-dateutil==2.9.0.post0
+six==1.17.0
+starlette==1.8.0
+threadpoolctl==3.7.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+urllib3==2.8.0
