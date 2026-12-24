@@ -1,4 +1,10 @@
-"""Hourly worker: python -m src.news.worker (PostgreSQL, migrated schema)."""
+"""Hourly worker: python -m src.news.worker (PostgreSQL, migrated schema).
+
+``--once`` does a single check and exits, for external schedulers. It exits 0
+when the feed was refreshed, was not due, or another worker holds the lock. A
+failed download is also 0: ``refresh_due`` logs it and keeps the cached news.
+"""
+import argparse
 from contextlib import contextmanager
 import logging
 import signal
@@ -36,12 +42,31 @@ def run_once(engine, now=None, **kwargs):
                 return refresh_due(db, now, **kwargs)
 
 
-def main():
+def check_once(engine):
+    """One ``run_once``; returns the process exit code."""
+    from src.jobs.preflight import configure_logging
+    configure_logging()     # redacts connection details: CI logs are public
+    try:
+        refreshed = run_once(engine)
+    except Exception:
+        logger.exception("News worker could not refresh")
+        return 1
+    logger.info("News check finished: %s",
+                "refresh attempted" if refreshed else "not due, or another worker holds the lock")
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Refresh the football news cache.")
+    parser.add_argument("--once", action="store_true", help="check once and exit")
+    args = parser.parse_args(argv)
     from src.database import engine
     if engine is None:
         raise SystemExit("DATABASE_URL is required for the news worker")
     if engine.dialect.name != "postgresql":
         raise SystemExit("The news worker requires PostgreSQL")
+    if args.once:
+        return check_once(engine)
     logging.basicConfig(level=logging.INFO)
     stopped = threading.Event()
     for sig in (signal.SIGINT, signal.SIGTERM):
@@ -57,4 +82,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
