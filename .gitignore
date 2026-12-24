@@ -19,6 +19,8 @@ env/
 
 # Model artifacts
 *.pkl
+# The served model is committed so hosts that build from git get it
+!src/model/artifacts/best_model.pkl
 *.joblib
 
 # MLflow
