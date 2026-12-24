@@ -1,0 +1,1302 @@
+{
+  "best_model": "xgboost",
+  "log_loss": 0.988352,
+  "walk_forward_log_loss": 0.982919,
+  "walk_forward_accuracy": 0.530193,
+  "holdout_log_loss": 0.988352,
+  "holdout_accuracy": 0.52123,
+  "holdout_confusion_matrix": [
+    [
+      712,
+      0,
+      193
+    ],
+    [
+      325,
+      0,
+      196
+    ],
+    [
+      267,
+      0,
+      356
+    ]
+  ],
+  "selection": {
+    "metric": "mean walk-forward log-loss (holdout excluded)",
+    "mode": "season",
+    "n_folds": 8,
+    "fold_labels": [
+      "season 2017",
+      "season 2018",
+      "season 2019",
+      "season 2020",
+      "season 2021",
+      "season 2022",
+      "season 2023",
+      "season 2024"
+    ],
+    "fold_sizes": [
+      [
+        1826,
+        1826
+      ],
+      [
+        3652,
+        1826
+      ],
+      [
+        5478,
+        1725
+      ],
+      [
+        7203,
+        1826
+      ],
+      [
+        9029,
+        1826
+      ],
+      [
+        10855,
+        1826
+      ],
+      [
+        12681,
+        1752
+      ],
+      [
+        14433,
+        1752
+      ]
+    ],
+    "optuna_trials": 100,
+    "seed": 42,
+    "calibration_method": "sigmoid",
+    "holdout_includes_partial_season": true
+  },
+  "models": {
+    "logistic_regression": {
+      "walk_forward_log_loss": 0.985705,
+      "walk_forward_accuracy": 0.527145,
+      "fold_log_loss": [
+        0.980937,
+        0.982454,
+        0.994324,
+        0.998829,
+        0.993393,
+        0.986157,
+        0.969832,
+        0.979711
+      ],
+      "fold_accuracy": [
+        0.538335,
+        0.520263,
+        0.521159,
+        0.521906,
+        0.522453,
+        0.526835,
+        0.531963,
+        0.534247
+      ],
+      "walk_forward_brier": 0.58647,
+      "walk_forward_draw_pred_rate": 0.010168,
+      "walk_forward_per_league": {
+        "BL1": {
+          "n": 2448,
+          "log_loss": 0.997749,
+          "brier": 0.595076,
+          "accuracy": 0.511846,
+          "draw_pred_rate": 0.006944,
+          "mean_draw_prob": 0.241241
+        },
+        "FL1": {
+          "n": 2791,
+          "log_loss": 1.006045,
+          "brier": 0.600885,
+          "accuracy": 0.512719,
+          "draw_pred_rate": 0.012182,
+          "mean_draw_prob": 0.25282
+        },
+        "PD": {
+          "n": 3040,
+          "log_loss": 0.991192,
+          "brier": 0.590466,
+          "accuracy": 0.520395,
+          "draw_pred_rate": 0.015461,
+          "mean_draw_prob": 0.256861
+        },
+        "PL": {
+          "n": 3040,
+          "log_loss": 0.966353,
+          "brier": 0.572489,
+          "accuracy": 0.544408,
+          "draw_pred_rate": 0.009539,
+          "mean_draw_prob": 0.236361
+        },
+        "SA": {
+          "n": 3040,
+          "log_loss": 0.971442,
+          "brier": 0.576292,
+          "accuracy": 0.542105,
+          "draw_pred_rate": 0.00625,
+          "mean_draw_prob": 0.239147
+        }
+      },
+      "holdout_log_loss": 0.989967,
+      "holdout_accuracy": 0.520742,
+      "holdout_brier": 0.589858,
+      "holdout_draw_pred_rate": 0.00488,
+      "holdout_confusion_matrix": [
+        [
+          703,
+          5,
+          197
+        ],
+        [
+          311,
+          1,
+          209
+        ],
+        [
+          256,
+          4,
+          363
+        ]
+      ],
+      "holdout_per_league": {
+        "BL1": {
+          "n": 351,
+          "log_loss": 0.968668,
+          "brier": 0.573959,
+          "accuracy": 0.564103,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.250058
+        },
+        "FL1": {
+          "n": 360,
+          "log_loss": 1.000183,
+          "brier": 0.597315,
+          "accuracy": 0.516667,
+          "draw_pred_rate": 0.002778,
+          "mean_draw_prob": 0.253478
+        },
+        "PD": {
+          "n": 458,
+          "log_loss": 0.968181,
+          "brier": 0.572801,
+          "accuracy": 0.524017,
+          "draw_pred_rate": 0.008734,
+          "mean_draw_prob": 0.261523
+        },
+        "PL": {
+          "n": 440,
+          "log_loss": 1.035017,
+          "brier": 0.623417,
+          "accuracy": 0.465909,
+          "draw_pred_rate": 0.004545,
+          "mean_draw_prob": 0.257719
+        },
+        "SA": {
+          "n": 440,
+          "log_loss": 0.976227,
+          "brier": 0.580637,
+          "accuracy": 0.540909,
+          "draw_pred_rate": 0.006818,
+          "mean_draw_prob": 0.264304
+        }
+      }
+    },
+    "xgboost": {
+      "walk_forward_log_loss": 0.982919,
+      "walk_forward_accuracy": 0.530193,
+      "fold_log_loss": [
+        0.970096,
+        0.976732,
+        0.987232,
+        0.998858,
+        0.989305,
+        0.987632,
+        0.973186,
+        0.980311
+      ],
+      "fold_accuracy": [
+        0.542716,
+        0.52793,
+        0.527536,
+        0.518072,
+        0.529025,
+        0.531763,
+        0.534817,
+        0.52968
+      ],
+      "walk_forward_brier": 0.584941,
+      "walk_forward_draw_pred_rate": 0.000627,
+      "walk_forward_per_league": {
+        "BL1": {
+          "n": 2448,
+          "log_loss": 0.993771,
+          "brier": 0.592711,
+          "accuracy": 0.51634,
+          "draw_pred_rate": 0.000817,
+          "mean_draw_prob": 0.237759
+        },
+        "FL1": {
+          "n": 2791,
+          "log_loss": 1.004421,
+          "brier": 0.59973,
+          "accuracy": 0.513078,
+          "draw_pred_rate": 0.001075,
+          "mean_draw_prob": 0.247352
+        },
+        "PD": {
+          "n": 3040,
+          "log_loss": 0.989615,
+          "brier": 0.590171,
+          "accuracy": 0.525658,
+          "draw_pred_rate": 0.000329,
+          "mean_draw_prob": 0.249436
+        },
+        "PL": {
+          "n": 3040,
+          "log_loss": 0.961748,
+          "brier": 0.569821,
+          "accuracy": 0.547697,
+          "draw_pred_rate": 0.000658,
+          "mean_draw_prob": 0.234234
+        },
+        "SA": {
+          "n": 3040,
+          "log_loss": 0.969073,
+          "brier": 0.574996,
+          "accuracy": 0.544079,
+          "draw_pred_rate": 0.000329,
+          "mean_draw_prob": 0.236197
+        }
+      },
+      "holdout_log_loss": 0.988352,
+      "holdout_accuracy": 0.52123,
+      "holdout_brier": 0.588617,
+      "holdout_draw_pred_rate": 0.0,
+      "holdout_confusion_matrix": [
+        [
+          712,
+          0,
+          193
+        ],
+        [
+          325,
+          0,
+          196
+        ],
+        [
+          267,
+          0,
+          356
+        ]
+      ],
+      "holdout_per_league": {
+        "BL1": {
+          "n": 351,
+          "log_loss": 0.962316,
+          "brier": 0.569305,
+          "accuracy": 0.549858,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.242801
+        },
+        "FL1": {
+          "n": 360,
+          "log_loss": 0.99439,
+          "brier": 0.593773,
+          "accuracy": 0.530556,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.250437
+        },
+        "PD": {
+          "n": 458,
+          "log_loss": 0.9685,
+          "brier": 0.573604,
+          "accuracy": 0.524017,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.255297
+        },
+        "PL": {
+          "n": 440,
+          "log_loss": 1.035602,
+          "brier": 0.622871,
+          "accuracy": 0.477273,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.252902
+        },
+        "SA": {
+          "n": 440,
+          "log_loss": 0.977596,
+          "brier": 0.581176,
+          "accuracy": 0.531818,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.256029
+        }
+      }
+    },
+    "lgbm": {
+      "walk_forward_log_loss": 0.983109,
+      "walk_forward_accuracy": 0.529025,
+      "fold_log_loss": [
+        0.971557,
+        0.976811,
+        0.98849,
+        0.998186,
+        0.989241,
+        0.987544,
+        0.972392,
+        0.980655
+      ],
+      "fold_accuracy": [
+        0.543264,
+        0.522453,
+        0.528696,
+        0.516977,
+        0.529025,
+        0.529573,
+        0.534247,
+        0.527968
+      ],
+      "walk_forward_brier": 0.585094,
+      "walk_forward_draw_pred_rate": 0.000975,
+      "walk_forward_per_league": {
+        "BL1": {
+          "n": 2448,
+          "log_loss": 0.994956,
+          "brier": 0.59346,
+          "accuracy": 0.512663,
+          "draw_pred_rate": 0.001225,
+          "mean_draw_prob": 0.236052
+        },
+        "FL1": {
+          "n": 2791,
+          "log_loss": 1.004243,
+          "brier": 0.599782,
+          "accuracy": 0.513794,
+          "draw_pred_rate": 0.000717,
+          "mean_draw_prob": 0.246079
+        },
+        "PD": {
+          "n": 3040,
+          "log_loss": 0.989349,
+          "brier": 0.590103,
+          "accuracy": 0.523684,
+          "draw_pred_rate": 0.000987,
+          "mean_draw_prob": 0.248457
+        },
+        "PL": {
+          "n": 3040,
+          "log_loss": 0.962271,
+          "brier": 0.570241,
+          "accuracy": 0.547697,
+          "draw_pred_rate": 0.000987,
+          "mean_draw_prob": 0.232589
+        },
+        "SA": {
+          "n": 3040,
+          "log_loss": 0.968908,
+          "brier": 0.574715,
+          "accuracy": 0.542763,
+          "draw_pred_rate": 0.000987,
+          "mean_draw_prob": 0.234417
+        }
+      },
+      "holdout_log_loss": 0.989302,
+      "holdout_accuracy": 0.520742,
+      "holdout_brier": 0.589087,
+      "holdout_draw_pred_rate": 0.0,
+      "holdout_confusion_matrix": [
+        [
+          713,
+          0,
+          192
+        ],
+        [
+          323,
+          0,
+          198
+        ],
+        [
+          269,
+          0,
+          354
+        ]
+      ],
+      "holdout_per_league": {
+        "BL1": {
+          "n": 351,
+          "log_loss": 0.962755,
+          "brier": 0.569413,
+          "accuracy": 0.555556,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.241974
+        },
+        "FL1": {
+          "n": 360,
+          "log_loss": 0.996315,
+          "brier": 0.59496,
+          "accuracy": 0.522222,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.249588
+        },
+        "PD": {
+          "n": 458,
+          "log_loss": 0.968362,
+          "brier": 0.57352,
+          "accuracy": 0.526201,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.254129
+        },
+        "PL": {
+          "n": 440,
+          "log_loss": 1.036484,
+          "brier": 0.623443,
+          "accuracy": 0.475,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.251576
+        },
+        "SA": {
+          "n": 440,
+          "log_loss": 0.979359,
+          "brier": 0.581825,
+          "accuracy": 0.531818,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.254688
+        }
+      }
+    },
+    "calibrated_lr": {
+      "walk_forward_log_loss": 0.991949,
+      "walk_forward_accuracy": 0.524186,
+      "fold_log_loss": [
+        1.001439,
+        0.984948,
+        0.993542,
+        1.000597,
+        0.995314,
+        1.000108,
+        0.975538,
+        0.984105
+      ],
+      "fold_accuracy": [
+        0.523001,
+        0.514239,
+        0.529275,
+        0.513691,
+        0.525192,
+        0.522453,
+        0.531393,
+        0.534247
+      ],
+      "walk_forward_brier": 0.590828,
+      "walk_forward_draw_pred_rate": 0.002507,
+      "walk_forward_per_league": {
+        "BL1": {
+          "n": 2448,
+          "log_loss": 1.00283,
+          "brier": 0.598842,
+          "accuracy": 0.504085,
+          "draw_pred_rate": 0.002859,
+          "mean_draw_prob": 0.247892
+        },
+        "FL1": {
+          "n": 2791,
+          "log_loss": 1.010635,
+          "brier": 0.604954,
+          "accuracy": 0.50412,
+          "draw_pred_rate": 0.001791,
+          "mean_draw_prob": 0.254805
+        },
+        "PD": {
+          "n": 3040,
+          "log_loss": 0.999231,
+          "brier": 0.595548,
+          "accuracy": 0.521711,
+          "draw_pred_rate": 0.003289,
+          "mean_draw_prob": 0.255966
+        },
+        "PL": {
+          "n": 3040,
+          "log_loss": 0.972105,
+          "brier": 0.576225,
+          "accuracy": 0.544079,
+          "draw_pred_rate": 0.002961,
+          "mean_draw_prob": 0.241598
+        },
+        "SA": {
+          "n": 3040,
+          "log_loss": 0.979131,
+          "brier": 0.581287,
+          "accuracy": 0.540789,
+          "draw_pred_rate": 0.001645,
+          "mean_draw_prob": 0.24149
+        }
+      },
+      "holdout_log_loss": 0.988506,
+      "holdout_accuracy": 0.523182,
+      "holdout_brier": 0.589039,
+      "holdout_draw_pred_rate": 0.0,
+      "holdout_confusion_matrix": [
+        [
+          741,
+          0,
+          164
+        ],
+        [
+          348,
+          0,
+          173
+        ],
+        [
+          292,
+          0,
+          331
+        ]
+      ],
+      "holdout_per_league": {
+        "BL1": {
+          "n": 351,
+          "log_loss": 0.963679,
+          "brier": 0.570872,
+          "accuracy": 0.552707,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.242279
+        },
+        "FL1": {
+          "n": 360,
+          "log_loss": 0.997349,
+          "brier": 0.595568,
+          "accuracy": 0.533333,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.244453
+        },
+        "PD": {
+          "n": 458,
+          "log_loss": 0.963462,
+          "brier": 0.57001,
+          "accuracy": 0.528384,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.247389
+        },
+        "PL": {
+          "n": 440,
+          "log_loss": 1.032079,
+          "brier": 0.621224,
+          "accuracy": 0.470455,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.248627
+        },
+        "SA": {
+          "n": 440,
+          "log_loss": 0.983573,
+          "brier": 0.585812,
+          "accuracy": 0.538636,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.25308
+        }
+      }
+    },
+    "calibrated_xgb": {
+      "walk_forward_log_loss": 0.986426,
+      "walk_forward_accuracy": 0.526547,
+      "fold_log_loss": [
+        0.981534,
+        0.976166,
+        0.98797,
+        1.000313,
+        0.9905,
+        0.99807,
+        0.975472,
+        0.981381
+      ],
+      "fold_accuracy": [
+        0.525192,
+        0.521358,
+        0.527536,
+        0.51862,
+        0.529025,
+        0.529573,
+        0.533105,
+        0.527968
+      ],
+      "walk_forward_brier": 0.58741,
+      "walk_forward_draw_pred_rate": 0.000557,
+      "walk_forward_per_league": {
+        "BL1": {
+          "n": 2448,
+          "log_loss": 0.999328,
+          "brier": 0.596543,
+          "accuracy": 0.510212,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.248963
+        },
+        "FL1": {
+          "n": 2791,
+          "log_loss": 1.007184,
+          "brier": 0.601994,
+          "accuracy": 0.51057,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.255729
+        },
+        "PD": {
+          "n": 3040,
+          "log_loss": 0.992162,
+          "brier": 0.591852,
+          "accuracy": 0.516776,
+          "draw_pred_rate": 0.000329,
+          "mean_draw_prob": 0.253827
+        },
+        "PL": {
+          "n": 3040,
+          "log_loss": 0.967539,
+          "brier": 0.573423,
+          "accuracy": 0.547368,
+          "draw_pred_rate": 0.001645,
+          "mean_draw_prob": 0.242622
+        },
+        "SA": {
+          "n": 3040,
+          "log_loss": 0.970468,
+          "brier": 0.576212,
+          "accuracy": 0.543092,
+          "draw_pred_rate": 0.000658,
+          "mean_draw_prob": 0.242567
+        }
+      },
+      "holdout_log_loss": 0.988071,
+      "holdout_accuracy": 0.52123,
+      "holdout_brier": 0.58852,
+      "holdout_draw_pred_rate": 0.0,
+      "holdout_confusion_matrix": [
+        [
+          719,
+          0,
+          186
+        ],
+        [
+          328,
+          0,
+          193
+        ],
+        [
+          274,
+          0,
+          349
+        ]
+      ],
+      "holdout_per_league": {
+        "BL1": {
+          "n": 351,
+          "log_loss": 0.959147,
+          "brier": 0.567673,
+          "accuracy": 0.555556,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.246179
+        },
+        "FL1": {
+          "n": 360,
+          "log_loss": 0.996243,
+          "brier": 0.59479,
+          "accuracy": 0.533333,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.247725
+        },
+        "PD": {
+          "n": 458,
+          "log_loss": 0.967693,
+          "brier": 0.572847,
+          "accuracy": 0.524017,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.247171
+        },
+        "PL": {
+          "n": 440,
+          "log_loss": 1.032636,
+          "brier": 0.621228,
+          "accuracy": 0.470455,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.251466
+        },
+        "SA": {
+          "n": 440,
+          "log_loss": 0.981106,
+          "brier": 0.583624,
+          "accuracy": 0.531818,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.247119
+        }
+      }
+    },
+    "calibrated_lgbm": {
+      "walk_forward_log_loss": 0.986514,
+      "walk_forward_accuracy": 0.527576,
+      "fold_log_loss": [
+        0.982395,
+        0.975216,
+        0.987891,
+        1.000123,
+        0.991226,
+        0.998309,
+        0.97556,
+        0.981394
+      ],
+      "fold_accuracy": [
+        0.529025,
+        0.529025,
+        0.526957,
+        0.516977,
+        0.526287,
+        0.53012,
+        0.534247,
+        0.527968
+      ],
+      "walk_forward_brier": 0.587431,
+      "walk_forward_draw_pred_rate": 0.000836,
+      "walk_forward_per_league": {
+        "BL1": {
+          "n": 2448,
+          "log_loss": 0.998612,
+          "brier": 0.596055,
+          "accuracy": 0.50817,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.24923
+        },
+        "FL1": {
+          "n": 2791,
+          "log_loss": 1.007944,
+          "brier": 0.602494,
+          "accuracy": 0.511645,
+          "draw_pred_rate": 0.001075,
+          "mean_draw_prob": 0.256101
+        },
+        "PD": {
+          "n": 3040,
+          "log_loss": 0.991526,
+          "brier": 0.591364,
+          "accuracy": 0.521053,
+          "draw_pred_rate": 0.000658,
+          "mean_draw_prob": 0.254422
+        },
+        "PL": {
+          "n": 3040,
+          "log_loss": 0.968434,
+          "brier": 0.574059,
+          "accuracy": 0.547697,
+          "draw_pred_rate": 0.001645,
+          "mean_draw_prob": 0.243208
+        },
+        "SA": {
+          "n": 3040,
+          "log_loss": 0.970513,
+          "brier": 0.576098,
+          "accuracy": 0.544079,
+          "draw_pred_rate": 0.000658,
+          "mean_draw_prob": 0.24295
+        }
+      },
+      "holdout_log_loss": 0.988478,
+      "holdout_accuracy": 0.519766,
+      "holdout_brier": 0.588732,
+      "holdout_draw_pred_rate": 0.0,
+      "holdout_confusion_matrix": [
+        [
+          718,
+          0,
+          187
+        ],
+        [
+          329,
+          0,
+          192
+        ],
+        [
+          276,
+          0,
+          347
+        ]
+      ],
+      "holdout_per_league": {
+        "BL1": {
+          "n": 351,
+          "log_loss": 0.959337,
+          "brier": 0.567718,
+          "accuracy": 0.555556,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.246528
+        },
+        "FL1": {
+          "n": 360,
+          "log_loss": 0.997401,
+          "brier": 0.595477,
+          "accuracy": 0.530556,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.24783
+        },
+        "PD": {
+          "n": 458,
+          "log_loss": 0.967826,
+          "brier": 0.572998,
+          "accuracy": 0.524017,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.246665
+        },
+        "PL": {
+          "n": 440,
+          "log_loss": 1.03326,
+          "brier": 0.62173,
+          "accuracy": 0.468182,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.251469
+        },
+        "SA": {
+          "n": 440,
+          "log_loss": 0.98114,
+          "brier": 0.583359,
+          "accuracy": 0.529545,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.246222
+        }
+      }
+    },
+    "ensemble": {
+      "walk_forward_log_loss": 0.986169,
+      "walk_forward_accuracy": 0.527259,
+      "fold_log_loss": [
+        0.980499,
+        0.983506,
+        0.98908,
+        0.996697,
+        0.994805,
+        0.988376,
+        0.974454,
+        0.981932
+      ],
+      "fold_accuracy": [
+        0.535597,
+        0.523001,
+        0.528116,
+        0.51862,
+        0.522453,
+        0.524644,
+        0.532534,
+        0.533105
+      ],
+      "walk_forward_brier": 0.58719,
+      "walk_forward_draw_pred_rate": 0.0,
+      "walk_forward_per_league": {
+        "BL1": {
+          "n": 2448,
+          "log_loss": 0.998046,
+          "brier": 0.595827,
+          "accuracy": 0.513072,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.246749
+        },
+        "FL1": {
+          "n": 2791,
+          "log_loss": 1.007234,
+          "brier": 0.601784,
+          "accuracy": 0.513078,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.252108
+        },
+        "PD": {
+          "n": 3040,
+          "log_loss": 0.993131,
+          "brier": 0.59211,
+          "accuracy": 0.521053,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.250707
+        },
+        "PL": {
+          "n": 3040,
+          "log_loss": 0.964309,
+          "brier": 0.571765,
+          "accuracy": 0.545066,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.239537
+        },
+        "SA": {
+          "n": 3040,
+          "log_loss": 0.972453,
+          "brier": 0.57734,
+          "accuracy": 0.539803,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.240344
+        }
+      },
+      "holdout_log_loss": 0.990285,
+      "holdout_accuracy": 0.521718,
+      "holdout_brier": 0.58972,
+      "holdout_draw_pred_rate": 0.0,
+      "holdout_confusion_matrix": [
+        [
+          693,
+          0,
+          212
+        ],
+        [
+          305,
+          0,
+          216
+        ],
+        [
+          247,
+          0,
+          376
+        ]
+      ],
+      "holdout_per_league": {
+        "BL1": {
+          "n": 351,
+          "log_loss": 0.963378,
+          "brier": 0.570481,
+          "accuracy": 0.555556,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.255498
+        },
+        "FL1": {
+          "n": 360,
+          "log_loss": 1.001269,
+          "brier": 0.597559,
+          "accuracy": 0.519444,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.258002
+        },
+        "PD": {
+          "n": 458,
+          "log_loss": 0.971614,
+          "brier": 0.574541,
+          "accuracy": 0.528384,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.261823
+        },
+        "PL": {
+          "n": 440,
+          "log_loss": 1.036463,
+          "brier": 0.624133,
+          "accuracy": 0.475,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.261958
+        },
+        "SA": {
+          "n": 440,
+          "log_loss": 0.976019,
+          "brier": 0.58004,
+          "accuracy": 0.536364,
+          "draw_pred_rate": 0.0,
+          "mean_draw_prob": 0.263067
+        }
+      }
+    }
+  },
+  "baselines": {
+    "uniform": {
+      "walk_forward_log_loss": 1.098612,
+      "walk_forward_accuracy": 0.434593,
+      "fold_log_loss": [
+        1.098612,
+        1.098612,
+        1.098612,
+        1.098612,
+        1.098612,
+        1.098612,
+        1.098612,
+        1.098612
+      ],
+      "fold_accuracy": [
+        0.45345,
+        0.447426,
+        0.441159,
+        0.398686,
+        0.427711,
+        0.457284,
+        0.430936,
+        0.420091
+      ],
+      "fold_n_scored": [
+        1826,
+        1826,
+        1725,
+        1826,
+        1826,
+        1826,
+        1752,
+        1752
+      ],
+      "fold_n_total": [
+        1826,
+        1826,
+        1725,
+        1826,
+        1826,
+        1826,
+        1752,
+        1752
+      ],
+      "holdout_log_loss": 1.098612,
+      "holdout_accuracy": 0.441679,
+      "holdout_n_scored": 2049,
+      "holdout_n_total": 2049,
+      "holdout_best_model_log_loss_same_rows": 0.988352
+    },
+    "class_prior": {
+      "walk_forward_log_loss": 1.074231,
+      "walk_forward_accuracy": 0.434593,
+      "fold_log_loss": [
+        1.066807,
+        1.0709,
+        1.070256,
+        1.090058,
+        1.07736,
+        1.063071,
+        1.07735,
+        1.078043
+      ],
+      "fold_accuracy": [
+        0.45345,
+        0.447426,
+        0.441159,
+        0.398686,
+        0.427711,
+        0.457284,
+        0.430936,
+        0.420091
+      ],
+      "fold_n_scored": [
+        1826,
+        1826,
+        1725,
+        1826,
+        1826,
+        1826,
+        1752,
+        1752
+      ],
+      "fold_n_total": [
+        1826,
+        1826,
+        1725,
+        1826,
+        1826,
+        1826,
+        1752,
+        1752
+      ],
+      "holdout_log_loss": 1.071206,
+      "holdout_accuracy": 0.441679,
+      "holdout_n_scored": 2049,
+      "holdout_n_total": 2049,
+      "holdout_best_model_log_loss_same_rows": 0.988352
+    },
+    "elo": {
+      "walk_forward_log_loss": 0.988738,
+      "walk_forward_accuracy": 0.52799,
+      "fold_log_loss": [
+        0.976115,
+        0.990304,
+        0.994902,
+        1.001933,
+        0.996106,
+        0.988961,
+        0.977396,
+        0.984189
+      ],
+      "fold_accuracy": [
+        0.536692,
+        0.517525,
+        0.525797,
+        0.512596,
+        0.528478,
+        0.538335,
+        0.526826,
+        0.537671
+      ],
+      "fold_n_scored": [
+        1826,
+        1826,
+        1725,
+        1826,
+        1826,
+        1826,
+        1752,
+        1752
+      ],
+      "fold_n_total": [
+        1826,
+        1826,
+        1725,
+        1826,
+        1826,
+        1826,
+        1752,
+        1752
+      ],
+      "holdout_log_loss": 0.993191,
+      "holdout_accuracy": 0.51879,
+      "holdout_n_scored": 2049,
+      "holdout_n_total": 2049,
+      "holdout_best_model_log_loss_same_rows": 0.988352
+    },
+    "poisson": {
+      "walk_forward_log_loss": 0.981495,
+      "walk_forward_accuracy": 0.530957,
+      "fold_log_loss": [
+        0.963264,
+        0.977416,
+        0.986346,
+        0.998022,
+        0.988565,
+        0.988361,
+        0.972302,
+        0.977685
+      ],
+      "fold_accuracy": [
+        0.546002,
+        0.525739,
+        0.527536,
+        0.525739,
+        0.525739,
+        0.53012,
+        0.53653,
+        0.530251
+      ],
+      "fold_n_scored": [
+        1826,
+        1826,
+        1725,
+        1826,
+        1826,
+        1826,
+        1752,
+        1752
+      ],
+      "fold_n_total": [
+        1826,
+        1826,
+        1725,
+        1826,
+        1826,
+        1826,
+        1752,
+        1752
+      ],
+      "holdout_log_loss": 0.991568,
+      "holdout_accuracy": 0.519766,
+      "holdout_n_scored": 2049,
+      "holdout_n_total": 2049,
+      "holdout_best_model_log_loss_same_rows": 0.988352
+    }
+  },
+  "best_params": {
+    "logistic_regression": {
+      "C": 0.05,
+      "decay_lambda": 0.0
+    },
+    "xgboost": {
+      "max_depth": 2,
+      "learning_rate": 0.023527,
+      "n_estimators": 161,
+      "subsample": 0.698271,
+      "min_child_weight": 9.451146,
+      "reg_lambda": 0.027502,
+      "decay_lambda": 0.000234
+    },
+    "lgbm": {
+      "num_leaves": 4,
+      "learning_rate": 0.014352,
+      "n_estimators": 196,
+      "subsample": 0.621358,
+      "colsample_bytree": 0.848815,
+      "min_child_samples": 31,
+      "reg_lambda": 3.19618,
+      "decay_lambda": 0.000113
+    }
+  },
+  "feature_cols": [
+    "home_elo",
+    "away_elo",
+    "elo_diff",
+    "elo_expected_home",
+    "pois_lambda_home",
+    "pois_lambda_away",
+    "pois_p_home",
+    "pois_p_draw",
+    "pois_p_away",
+    "pois_logit_home",
+    "pois_logit_away",
+    "home_form_pts_pg",
+    "away_form_pts_pg",
+    "home_form_goals_scored_avg",
+    "home_form_goals_conceded_avg",
+    "away_form_goals_scored_avg",
+    "away_form_goals_conceded_avg",
+    "home_shots_for_avg",
+    "away_shots_for_avg",
+    "home_days_since_last",
+    "away_days_since_last",
+    "home_form_n",
+    "away_form_n",
+    "h2h_n",
+    "h2h_home_pts_rate"
+  ],
+  "n_rows": 18234,
+  "n_dev_rows": 16185,
+  "n_holdout_rows": 2049,
+  "data_window": {
+    "min_date": "2016-08-12",
+    "max_date": "2026-10-12",
+    "n_rows": 18234,
+    "seasons": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
+  },
+  "dev_window": {
+    "min_date": "2016-08-12",
+    "max_date": "2025-05-25",
+    "n_rows": 16185,
+    "seasons": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "holdout_window": {
+    "min_date": "2025-08-15",
+    "max_date": "2026-10-12",
+    "n_rows": 2049,
+    "seasons": [
+      2025,
+      2026
+    ]
+  },
+  "leagues": [
+    "BL1",
+    "FL1",
+    "PD",
+    "PL",
+    "SA"
+  ],
+  "trained_at": "2026-10-20 16:12:08",
+  "git_commit": "4199a25"
+}

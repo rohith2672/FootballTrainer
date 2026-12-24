@@ -1,0 +1,6 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python .claude/usage_pace_statusline.py"
+  }
+}
