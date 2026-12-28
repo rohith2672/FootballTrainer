@@ -281,6 +281,27 @@ reads the cache every five minutes while visible. News is marked delayed after 9
 minutes without a successful check and cached headlines expire after 24 hours.
 Only headline metadata and links are stored; news never feeds the model.
 
+## Free hosting
+
+`render.yaml` and the two GitHub Actions workflows run the project for free:
+
+| Piece | Where |
+|---|---|
+| Dashboard | Render static site |
+| API (`Dockerfile.serve`, health check `/livez`) | Render free web service; sleeps after 15 idle minutes, about a minute to wake |
+| PostgreSQL | Neon free tier |
+| Daily migration, data refresh and stored predictions | `.github/workflows/daily.yml` |
+| News refresh | `.github/workflows/news.yml` (replaces the Compose `news-worker`) |
+
+Accounts, secrets, first data load, merge and deploy are listed step by step in
+[docs/your_remaining_tasks.md](docs/your_remaining_tasks.md). Three rules matter:
+
+- Load the history once with `python -m src.ingestion.ingest`; the daily job only
+  refreshes the current season.
+- Use Neon's **direct** connection string, because the news job holds a session lock.
+- Set the secrets before merging to `main`: the schedules start as soon as the
+  workflows reach the default branch.
+
 ## Tests
 
 ```bash

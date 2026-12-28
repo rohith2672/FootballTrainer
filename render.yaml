@@ -1,0 +1,53 @@
+# Render Blueprint (free tier): FastAPI service and React static site.
+# PostgreSQL is on Neon; migrations, data refresh, predictions and news run as
+# GitHub Actions jobs (.github/workflows). Steps: README.md, "Free hosting".
+#
+# The two onrender.com URLs below are assumptions until the first deploy. If Render
+# assigns different ones, correct VITE_API_URL and CORS_ORIGINS here and push:
+# the site must never call an address that is not this project's API.
+services:
+  - type: web
+    name: footballtrainer-api
+    runtime: docker
+    plan: free
+    region: ohio            # cannot be changed later; put the Neon project nearby
+    branch: main
+    dockerfilePath: ./Dockerfile.serve
+    healthCheckPath: /livez # no database access, so health checks let Neon sleep
+    buildFilter:
+      paths:                # what Dockerfile.serve copies
+        - Dockerfile.serve
+        - .dockerignore
+        - requirements-serve.txt
+        - alembic.ini
+        - alembic/**
+        - src/**
+    envVars:
+      - key: DATABASE_URL           # typed in the Render dashboard, never committed
+        sync: false
+      - key: FOOTBALL_DATA_API_KEY  # typed in the Render dashboard, never committed
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://footballtrainer-web.onrender.com
+      - key: HISTORY_CACHE_TTL_SECONDS
+        value: "3600"               # data changes daily; limits Neon traffic
+
+  - type: web
+    name: footballtrainer-web
+    runtime: static
+    branch: main
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: VITE_API_URL           # public: baked into the site at build time
+        value: https://footballtrainer-api.onrender.com
+    headers:
+      - path: /assets/*             # file names contain a content hash
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
