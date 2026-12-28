@@ -120,6 +120,17 @@ def test_every_poisson_column_ignores_the_match_and_later_results(col):
     assert same_day.sum() >= 1
 
 
+def test_later_finished_matches_do_not_change_earlier_rows():
+    """Features on history up to a day equal the same rows computed on the full history."""
+    df = make_league_matches(leagues=("PL", "PD"), seasons=(2019, 2020), n_teams=6, with_shots=True, with_cl=True)
+    full = cf(df)
+    days = df["date"].dt.normalize()
+    for day in days.drop_duplicates().iloc[[1, 8, 15]]:                # early, mid-season, new season
+        upto = (days <= day).to_numpy()
+        assert 0 < upto.sum() < len(df)
+        assert same(cf(df[upto]).to_numpy(), full[upto].to_numpy())
+
+
 def test_same_day_rows_do_not_see_each_other_via_league_priors():
     # A-B and C-D are played the same day; prior matches provide history.
     hist = [match_row(i, f"2020-08-{i:02d}", "A", "B", 1, 0) for i in range(1, 4)]

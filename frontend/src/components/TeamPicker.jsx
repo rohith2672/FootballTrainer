@@ -3,7 +3,9 @@ import { describeTeamError } from '../api';
 import { useFavourites } from '../hooks/useFavourites';
 import { useTeamsIndex } from '../hooks/useTeamsIndex';
 import { MAX_FAVOURITES } from '../lib/favourites.js';
-import { groupTeamsByLeague, searchTeams, teamHref } from '../lib/teams.js';
+import {
+  NOT_CURRENT_LABEL, groupTeamsByLeague, isNotCurrent, searchTeams, teamHref,
+} from '../lib/teams.js';
 import { focusableWithin, orderFavourites, pickerCountText, pickerResultsText } from '../lib/picker.js';
 import StarToggle from './team/StarToggle';
 import LeagueBadge from './icons/LeagueBadge';
@@ -151,7 +153,8 @@ function PickerBody({ onClose }) {
             {group.teams.map((team) => (
               <li key={team.name} className="picker-row">
                 <a className="picker-team" href={teamHref(team.name)} onClick={onClose}>
-                  {team.name}
+                  <span>{team.name}</span>
+                  {isNotCurrent(team) ? <span className="picker-tag">{NOT_CURRENT_LABEL}</span> : null}
                 </a>
                 <StarToggle name={team.name} favourites={favourites} />
               </li>

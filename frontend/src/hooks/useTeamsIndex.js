@@ -7,7 +7,7 @@ const cache = createSessionCache(() => getTeamsIndex());
 
 /**
  * `/teams/index`, fetched once per session and shared by all components.
- * Returns `{ teams: [{name, league}], loading, error, reload }`; `teams` is []
+ * Returns `{ teams: [{name, league, current?}], loading, error, reload }`; `teams` is []
  * until loaded. A failed load is not cached — `reload()` retries, and also
  * forces a refresh after a success.
  */

@@ -193,7 +193,7 @@ def explain_and_predict(
 ) -> Tuple[np.ndarray, List[dict]]:
     """Probabilities for one feature row plus model-agnostic occlusion factors.
 
-    The row and its 45 single-feature occlusions (feature -> reference value)
+    The row and one occlusion per ``FEATURE_COLS`` entry (feature -> reference value)
     go through ONE ``predict_proba`` call. contribution = p_pred(original) -
     p_pred(occluded) for the predicted class: positive means the feature's
     actual value pushes toward the predicted outcome relative to a typical match.

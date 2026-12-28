@@ -19,9 +19,10 @@ def _default_match_day(context):
 
 class Team(Base):
     __tablename__ = "teams"
+    __table_args__ = (UniqueConstraint("name", name="uq_teams_name"),)
 
     id = Column(Integer, primary_key=True)
-    name = Column(String, nullable=False, unique=True)
+    name = Column(String, nullable=False)
     league = Column(String, nullable=False)
 
 

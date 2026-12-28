@@ -205,15 +205,24 @@ function cleanIndex(index) {
     if (typeof name !== 'string' || !name.trim() || seen.has(name)) continue;
     seen.add(name);
     const league = entryLeague(entry);
-    out.push({ name, league: typeof league === 'string' && league ? league : null });
+    const team = { name, league: typeof league === 'string' && league ? league : null };
+    if (typeof entry?.current === 'boolean') team.current = entry.current; // absent on older APIs
+    out.push(team);
   }
   return out;
 }
 
+/** Shown next to teams that are not in a current league season (relegated or never in one). */
+export const NOT_CURRENT_LABEL = 'Not in a top-5 league';
+
+/** True only when the API says so; a missing `current` (older API) is not flagged. */
+export const isNotCurrent = (team) => team?.current === false;
+
 /**
  * Group `/teams/index` items by league: known leagues in LEAGUES order, then
  * unknown codes alphabetically, then teams without a league ("Other / Europe").
- * Returns [{ league: code|null, label, teams: [{name, league}] }].
+ * Within a group, teams not in the current season come last; otherwise by name.
+ * Returns [{ league: code|null, label, teams: [{name, league, current?}] }].
  */
 export function groupTeamsByLeague(index) {
   const groups = new Map();
@@ -227,7 +236,9 @@ export function groupTeamsByLeague(index) {
   return order.map((league) => ({
     league,
     label: league === null ? OTHER_LEAGUE_LABEL : LEAGUES[league]?.name ?? league,
-    teams: groups.get(league).sort((a, b) => a.name.localeCompare(b.name)),
+    teams: groups.get(league).sort(
+      (a, b) => isNotCurrent(a) - isNotCurrent(b) || a.name.localeCompare(b.name),
+    ),
   }));
 }
 

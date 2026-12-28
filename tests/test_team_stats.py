@@ -177,9 +177,10 @@ def test_team_index_league_resolution():
     idx = ts.team_index([("A", "PL"), ("X", "CL"), ("Z", "PD")], enr)
     # teams.league "CL" -> null; history fills B / C; PD < PL alphabetically; null last
     assert idx == [
-        {"name": "Z", "league": "PD"},
-        {"name": "A", "league": "PL"}, {"name": "B", "league": "PL"}, {"name": "C", "league": "PL"},
-        {"name": "X", "league": None},
+        {"name": "Z", "league": "PD", "current": True},                    # listed, no match yet
+        {"name": "A", "league": "PL", "current": True}, {"name": "B", "league": "PL", "current": True},
+        {"name": "C", "league": "PL", "current": True},
+        {"name": "X", "league": None, "current": False},
     ]
 
 
@@ -284,6 +285,46 @@ def test_rank_postponed_opener_keeps_rank_and_presumed_relegated_drop_out():
     enr2 = ts.replay_elo(pd.concat([hist, pd.DataFrame(late)], ignore_index=True))
     ranks2, size2 = ranked(enr2)
     assert size2 == 12 and {"T4", "T9", "N1", "N2"} <= set(ranks2)   # every side that played
+
+
+def not_current(enr, table=()):
+    return {t["name"] for t in ts.team_index(table, enr) if not t["current"]}
+
+
+def test_index_current_through_a_season_change():
+    """Summer: everyone. Early season: unplayed sides stay, one drops out per promoted
+    side seen. Complete roster: only the sides that played."""
+    base = full_season()
+    enr = ts.replay_elo(pd.DataFrame(base))
+    assert not_current(enr) == set()
+    few = base + opening_day([("T0", "T5"), ("T7", "T2")])
+    assert not_current(ts.replay_elo(pd.DataFrame(few))) == set()
+    promoted = few + opening_day([("N1", "T1")], start_id=5500)
+    assert not_current(ts.replay_elo(pd.DataFrame(promoted))) == {"T9"}
+    done = base + full_season(season=2024, teams=TEN[:8] + ["N1", "N2"], start_id=7000)
+    enr = ts.replay_elo(pd.DataFrame(done))
+    assert not_current(enr) == {"T8", "T9"}
+    # teams.league still says PL for the relegated side; that does not make it current
+    assert not_current(enr, [("T9", "PL")]) == {"T8", "T9"}
+
+
+def test_index_current_without_history_or_league():
+    table = [("N1", "PL"), ("T0", "PL"), ("CLX", "CL")]
+    enr = ts.replay_elo(pd.DataFrame(full_season()))
+    assert not_current(enr, table) == {"CLX"}                          # N1: promoted, not played yet
+    empty = ts.replay_elo(pd.DataFrame(full_season()).iloc[:0])
+    assert not_current(empty, table) == {"CLX"}
+
+
+def test_index_current_pools_are_built_once_per_index(monkeypatch):
+    enr = ts.replay_elo(small_history())
+    index = ts.HistoryIndex(enr)
+    calls = []
+    real = ts.league_pool
+    monkeypatch.setattr(ts, "league_pool", lambda e, lg, i=None: calls.append(lg) or real(e, lg, i))
+    first = ts.team_index([("A", "PL")], enr, index)
+    assert ts.team_index([("A", "PL")], enr, index) == first
+    assert sorted(calls) == sorted(ts.DOMESTIC_LEAGUES)
 
 
 def test_rank_without_reference_season_falls_back_to_current_roster():

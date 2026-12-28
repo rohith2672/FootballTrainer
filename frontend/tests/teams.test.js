@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   OTHER_LEAGUE_LABEL, formDots, formSummary, formatAverage, formatElo, formatEloChange, formatRank, formatRate,
-  formatRecord, groupTeamsByLeague, isFavouriteFixture, parseTeamRoute, searchTeams, shortTeamName,
+  formatRecord, groupTeamsByLeague, isFavouriteFixture, isNotCurrent, parseTeamRoute, searchTeams, shortTeamName,
   sortFixturesFavouritesFirst, stripTeamAffixes, teamHref,
 } from '../src/lib/teams.js';
 import { ROUTES, legacyView, parseRoute } from '../src/lib/routes.js';
@@ -64,6 +64,33 @@ test('teams group by league in canonical order with no-league teams last', () =>
   assert.deepEqual(groups.at(-1).teams.map((t) => t.name), ['Celtic FC', 'Rangers FC']);
   assert.equal(groups[0].teams.filter((t) => t.name === 'Arsenal FC').length, 1, 'duplicates dropped');
   assert.deepEqual(groupTeamsByLeague(null), []);
+});
+
+test('teams not in the current season are flagged and listed last in their league', () => {
+  const index = [
+    { name: 'Burnley FC', league: 'PL', current: false },
+    { name: 'Wolves FC', league: 'PL', current: true },
+    { name: 'Arsenal FC', league: 'PL', current: true },
+    { name: 'Alpha FC', league: 'PL', current: false },
+    { name: 'Celtic FC', league: null, current: false },
+  ];
+  const groups = groupTeamsByLeague(searchTeams(index, ''));
+  assert.deepEqual(groups[0].teams.map((t) => t.name), ['Arsenal FC', 'Wolves FC', 'Alpha FC', 'Burnley FC']);
+  assert.deepEqual(groups[0].teams.map(isNotCurrent), [false, false, true, true]);
+  assert.equal(isNotCurrent(groups[1].teams[0]), true);
+  assert.equal(isNotCurrent(searchTeams(index, 'burnley')[0]), true, 'kept through a search');
+});
+
+test('a missing or non-boolean "current" (older API) is never flagged and keeps name order', () => {
+  const index = [
+    { name: 'Wolves FC', league: 'PL' },
+    { name: 'Burnley FC', league: 'PL', current: null },
+    { name: 'Arsenal FC', league: 'PL', current: 0 },
+  ];
+  const [group] = groupTeamsByLeague(index);
+  assert.deepEqual(group.teams.map((t) => t.name), ['Arsenal FC', 'Burnley FC', 'Wolves FC']);
+  assert.ok(group.teams.every((t) => !isNotCurrent(t) && !('current' in t)));
+  assert.equal(isNotCurrent(undefined), false);
 });
 
 test('search is case/diacritic-insensitive and understands short names', () => {

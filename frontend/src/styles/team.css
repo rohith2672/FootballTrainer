@@ -933,7 +933,9 @@
 .picker-team {
   flex: 1 1 auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.15rem 0.5rem;
   min-width: 0;
   min-height: 44px;
   font-size: 0.92rem;
@@ -941,6 +943,16 @@
   color: var(--text-primary);
   text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+/* Inside the link, so it is part of the link's accessible name. */
+.picker-tag {
+  flex: none;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
 }
 
 .picker-team:hover {

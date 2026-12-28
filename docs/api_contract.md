@@ -186,13 +186,26 @@ All known teams, sorted by league then name (null league last). `GET /teams`
 is unchanged (flat, alphabetically sorted `str[]`).
 
 ```json
-[{"name": "Arsenal FC", "league": "PL"}, {"name": "Celtic FC", "league": null}]
+[{"name": "Arsenal FC", "league": "PL", "current": true}, {"name": "Celtic FC", "league": null, "current": false}]
 ```
 
 `league` is the team's latest domestic league (`teams.league` when it is a
 domestic code, else the league of its latest domestic match in history);
 `null` when the team only has CL matches (CL-only rows in `teams` carry
 `league = "CL"`, which is reported as `null`).
+
+`current` (boolean): the team is in its league's current season roster, by the
+same rule as `rank_in_league` / `league_size` below: teams that have played the
+league's latest season in history, plus, while that roster is still incomplete,
+last season's teams that have not played yet (best placed first, one dropped
+per promoted side that has appeared). Details:
+
+- A team listed in `teams` under a domestic league but with no domestic match in
+  history is `true` (typically a promoted side before its first match).
+- `league: null` is always `false`.
+- Finished matches are the only evidence, so around the start of a season a
+  relegated side stays `true` until promoted sides have played, and a promoted
+  side with older history in that league stays `false` until its first match.
 
 ### `GET /teams/{name}`
 

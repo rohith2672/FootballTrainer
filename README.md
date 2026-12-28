@@ -334,7 +334,7 @@ FootballTrainer/
 ├── src/
 │   ├── database.py, models.py, db_url.py
 │   ├── ingestion/             # api_client, csv_history, team_names, seasons, upsert, ingest, refresh
-│   ├── features/              # engine, elo, columns, build_dataset (form.py / h2h.py: original helpers, tests only)
+│   ├── features/              # engine, elo, columns, build_dataset
 │   ├── model/                 # train, evaluate, wrappers, baselines, scoring, artifacts/
 │   ├── api/                   # main, serving, upcoming, track_record, teams, team_stats, history_cache, news, store
 │   └── news/                  # feed, service, worker

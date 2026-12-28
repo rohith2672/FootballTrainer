@@ -109,6 +109,5 @@ Betting odds are not a model input or a baseline (project decision).
 ## Stale documentation
 
 - Older sections of `CLAUDE.md` describe earlier models and a single league.
-- A docstring in `src/api/serving.py` says 45 occlusions; the model has 25 features.
 
 More detail: `docs/model_experiments_2026-10-20.md`, `docs/api_contract.md`, `MEMORY.md`.

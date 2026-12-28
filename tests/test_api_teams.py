@@ -51,10 +51,10 @@ def test_index_sorted_with_cl_only_null_last(client, harness):
     harness.history = pd.concat([harness.history, pd.DataFrame([cl_row])], ignore_index=True)
     harness.team_rows = [(n, "PL") for n in harness.team_names] + [("Celtic FC", "CL"), ("FC Barcelona", "PD")]
     body = client.get("/teams/index").json()
-    assert body[0] == {"name": "FC Barcelona", "league": "PD"}
+    assert body[0] == {"name": "FC Barcelona", "league": "PD", "current": True}   # listed, not played yet
     assert [t["name"] for t in body[1:5]] == sorted([A, B, C, D])
-    assert all(t["league"] == "PL" for t in body[1:5])
-    assert body[-1] == {"name": "Celtic FC", "league": None}
+    assert all(t["league"] == "PL" and t["current"] is True for t in body[1:5])
+    assert body[-1] == {"name": "Celtic FC", "league": None, "current": False}
 
 
 def test_existing_flat_teams_endpoint_unchanged(client, harness):

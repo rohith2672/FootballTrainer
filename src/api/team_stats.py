@@ -252,6 +252,11 @@ class HistoryIndex:
     def ratings(self) -> Dict[str, float]:
         return {} if self.enriched.empty else _ratings_of(self.long)
 
+    @cached_property
+    def current_teams(self) -> Dict[str, frozenset]:
+        """domestic league -> its current-season teams (:func:`league_pool`)."""
+        return {lg: frozenset(league_pool(self.enriched, lg, self)) for lg in DOMESTIC_LEAGUES}
+
 
 def _index_for(enriched: pd.DataFrame, index: Optional[HistoryIndex]) -> HistoryIndex:
     return index if index is not None and index.enriched is enriched else HistoryIndex(enriched)
@@ -283,11 +288,23 @@ def resolve_league(table_league: Optional[str], history_league: Optional[str]) -
 
 
 def team_index(table_rows: Iterable, enriched: pd.DataFrame, index: Optional[HistoryIndex] = None) -> List[dict]:
-    """All known teams with their league, sorted by league then name (null league last)."""
+    """All known teams with their league, sorted by league then name (null league last).
+
+    ``current``: the team is in :func:`league_pool` of its league, i.e. it has
+    played the league's latest season or is still expected to (early season).
+    A team listed under a domestic league in ``teams`` without any domestic
+    match in history also counts: finished matches are the only other source of
+    ``teams`` rows, so it comes from the provider's club list (typically a
+    promoted side before its first match). Always False without a league.
+    """
+    index = _index_for(enriched, index)
     table = {name: lg for name, lg in table_rows}
-    hist = domestic_league_map(enriched, index)
-    names = set(table) | known_teams(enriched, index)
-    out = [{"name": n, "league": resolve_league(table.get(n), hist.get(n))} for n in names]
+    hist = index.league_map
+    out = []
+    for n in set(table) | index.known:
+        league = resolve_league(table.get(n), hist.get(n))
+        current = league is not None and (n not in hist or n in index.current_teams[league])
+        out.append({"name": n, "league": league, "current": current})
     out.sort(key=lambda t: (t["league"] is None, t["league"] or "", t["name"]))
     return out
 

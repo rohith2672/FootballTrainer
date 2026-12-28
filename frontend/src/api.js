@@ -101,7 +101,7 @@ function teamPath(name, suffix = '') {
   return `/teams/${encodeURIComponent(team)}${suffix}`;
 }
 
-/** GET /teams/index → [{name, league|null}] sorted by league then name. */
+/** GET /teams/index → [{name, league|null, current?}] sorted by league then name. */
 export async function getTeamsIndex({ signal } = {}) {
   const data = await getJson('/teams/index', { signal });
   if (!Array.isArray(data)) throw unexpected();
