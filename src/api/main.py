@@ -14,6 +14,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, field_validator
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from src.api import model_store, serving, store
@@ -31,6 +32,7 @@ logger = logging.getLogger(__name__)
 API_VERSION = "2.0.0"
 DEFAULT_CORS_ORIGINS = "http://localhost:3000,http://localhost:5173"
 NO_MODEL_DETAIL = "Model not loaded"
+DB_UNAVAILABLE_DETAIL = "Database unavailable"
 NO_SOURCE_DETAIL = "Fixture source not configured (FOOTBALL_DATA_API_KEY missing)"
 
 
@@ -40,7 +42,16 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Football Match Predictor", version=API_VERSION, lifespan=lifespan)
+async def fail_fast_upstream() -> None:
+    """Requests must not sleep on football-data.org (jobs, which do, never run this).
+
+    Must stay ``async``: a sync dependency would set it in a throwaway context.
+    """
+    api_client.use_fail_fast()
+
+
+app = FastAPI(title="Football Match Predictor", version=API_VERSION, lifespan=lifespan,
+              dependencies=[Depends(fail_fast_upstream)])
 app.include_router(news_router)
 app.include_router(teams_router)
 
@@ -63,6 +74,13 @@ app.add_middleware(
 @app.exception_handler(DatabaseNotConfigured)
 async def database_not_configured(request: Request, exc: DatabaseNotConfigured):
     return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+
+@app.exception_handler(SQLAlchemyError)
+async def database_error(request: Request, exc: SQLAlchemyError):
+    """The exception text holds SQL and hostnames: log it, never return it."""
+    logger.error("%s %r: database error: %s", request.method, request.url.path, exc)
+    return JSONResponse(status_code=503, content={"detail": DB_UNAVAILABLE_DETAIL})
 
 
 def _state(request: Request) -> model_store.ModelState:
@@ -258,6 +276,8 @@ def get_upcoming(
     if league is not None and league not in LEAGUES:
         raise HTTPException(status_code=422, detail=f"league must be one of {', '.join(LEAGUES)}")
     day_from, day_to = _parse_day("date_from", date_from), _parse_day("date_to", date_to)
+    if day_from and day_to and day_from > day_to:
+        raise HTTPException(status_code=422, detail="date_from must not be after date_to")
     if not api_client.get_api_key():
         raise HTTPException(status_code=503, detail=NO_SOURCE_DETAIL)
 

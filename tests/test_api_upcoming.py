@@ -155,10 +155,13 @@ def test_cache_hit_avoids_second_upstream_call(client, harness):
     assert len(harness.upstream_calls) == first            # served from the TTL cache
 
 
-def test_failures_are_not_cached(client, harness):
+def test_failures_are_cached_only_briefly(client, harness, monkeypatch):
     harness.upstream["PL"] = RuntimeError("down")
     assert client.get("/upcoming?league=PL").status_code == 503
     harness.upstream["PL"] = _pl()
+    assert client.get("/upcoming?league=PL").status_code == 503
+    assert harness.upstream_calls == ["PL"]                # upstream was left alone
+    monkeypatch.setattr(api_client, "UPCOMING_FAILURE_TTL_SECONDS", 0.0)
     assert client.get("/upcoming?league=PL").status_code == 200
 
 
@@ -173,6 +176,14 @@ def test_invalid_params_422(client):
     assert client.get("/upcoming?league=XX").status_code == 422
     assert client.get("/upcoming?date_from=18-10-2026").status_code == 422
     assert client.get("/upcoming?limit=0").status_code == 422
+
+
+def test_reversed_date_range_422(client, harness):
+    resp = client.get("/upcoming?date_from=2026-10-19&date_to=2026-10-18")
+    assert resp.status_code == 422
+    assert resp.json() == {"detail": "date_from must not be after date_to"}
+    assert harness.upstream_calls == []
+    assert client.get("/upcoming?date_from=2026-10-18&date_to=2026-10-18").status_code == 200
 
 
 def test_date_and_limit_filters(client, harness):

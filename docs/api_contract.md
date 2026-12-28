@@ -41,7 +41,7 @@ probability fields remain.
 ## `GET /upcoming`
 
 Query params (all optional): `league` (PL|PD|SA|BL1|FL1|CL), `date_from`, `date_to`
-(YYYY-MM-DD), `limit` (default 500).
+(YYYY-MM-DD), `limit` (default 500). `date_from` later than `date_to` returns 422.
 
 Response: `Fixture[]`. Each item:
 
@@ -85,6 +85,12 @@ Response: `Fixture[]`. Each item:
 - Errors: `503` with `{"detail": "..."}` when every upstream league call failed;
   partial failures return the successful leagues plus header
   `X-Partial-Failure: PD,SA`.
+- Requests never wait for football-data.org's rate limit: each league gets one
+  attempt, and fails at once when the API's 10 requests/minute are used up. A
+  league whose request failed is reported as failed for 30 s before it is tried
+  again. Expired fixtures are not served in its place. (Jobs wait and retry.)
+- Database errors on any endpoint except `/health` return `503` with a generic
+  `{"detail": "..."}`; the cause is only logged.
 
 ## `GET /track-record`
 
@@ -142,8 +148,9 @@ for readiness.
  "model_version": "...", "trained_at": "...", "version": "2.0.0"}
 ```
 
-`status` is `"degraded"` (HTTP 200) when the DB is unreachable, and HTTP 503 when
-no model is loaded.
+`db` is `"ok"`, `"down"` (unreachable) or `"unconfigured"` (`DATABASE_URL` not
+set). `status` is `"degraded"` (HTTP 200) when `db` is not `"ok"`, and
+`"unavailable"` (HTTP 503, with `detail`) when no model is loaded.
 
 ## Team analysis (added 2026-10-20)
 

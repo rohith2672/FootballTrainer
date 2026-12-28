@@ -4,6 +4,7 @@ upstream fixtures (cached ``api_client``) -> filters -> cached history ->
 ``serving.predict_fixtures`` -> optional pre-kickoff persistence. No FastAPI
 imports, so the routers can reuse it without importing ``src.api.main``.
 """
+import contextvars
 import datetime as dt
 import logging
 from concurrent.futures import ThreadPoolExecutor
@@ -16,7 +17,11 @@ logger = logging.getLogger(__name__)
 
 
 def fetch_upstream_fixtures(leagues: List[str]) -> tuple:
-    """Fetch the leagues concurrently (cached). Returns ``(payloads, failed)``."""
+    """Fetch the leagues concurrently (cached). Returns ``(payloads, failed)``.
+
+    Waits and retries like a job unless the caller's context chose
+    ``api_client.use_fail_fast()``, as every API request does.
+    """
     payloads: Dict[str, dict] = {}
     failed: List[str] = []
 
@@ -24,7 +29,8 @@ def fetch_upstream_fixtures(leagues: List[str]) -> tuple:
         return code, api_client.get_upcoming_matches_cached(code)
 
     with ThreadPoolExecutor(max_workers=max(1, len(leagues))) as pool:
-        futures = {code: pool.submit(one, code) for code in leagues}
+        # Pool threads do not inherit the context that carries the fail-fast setting.
+        futures = {code: pool.submit(contextvars.copy_context().run, one, code) for code in leagues}
         for code, fut in futures.items():
             try:
                 payloads[code] = fut.result()[1]
