@@ -38,3 +38,6 @@ data/processed/*
 # OS
 .DS_Store
 Thumbs.db
+
+# Agent worktrees (local copies of the repo)
+.claude/worktrees/
