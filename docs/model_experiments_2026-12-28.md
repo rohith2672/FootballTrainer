@@ -4,7 +4,9 @@
 specialists and calibration did not help. The 50/50 blend with the Poisson
 probabilities (D1, D2) passes the walk-forward gate as written, but only group D
 passes, its constants were tuned on the same folds, and it was not better on the
-already-seen holdout. By the rule fixed in advance, that is not enough to adopt.
+already-seen holdout. The ticket's own gate would accept D1. The extra condition
+that rejects a pass coming only from group D is stricter than the ticket; it was
+added in the amendment below, before scoring.
 
 The two "pre-declared" sections below were committed before any variant was
 scored (`14c6a14`, amended in `228751a`) and are unchanged.
@@ -139,6 +141,11 @@ and simplicity.
 | PL | 1.0356 | 1.0335 | -0.0021 |
 | SA | 0.9776 | 0.9802 | +0.0026 |
 
+The interval excludes the walk-forward gain of -0.00223 and also the 2018-2024
+gain of -0.00152. Weighted by rows, this holdout and the fresh matches below
+average about +0.0003 over 2,495 matches: no visible gain outside the folds on
+which the Poisson constants were tuned.
+
 ## Fresh matches (sanity check only)
 
 446 matches, 2026-10-16 to 2026-12-21, from current football-data.co.uk files.
@@ -171,11 +178,21 @@ the served model on matches after 2026-12-21. The gap to detect is about 0.002.
 On 446 matches the interval was about +/-0.003, so expect to need at least a full
 season. Alternatively, re-tune the Poisson constants inside each fold and repeat.
 
-Adoption would need: a picklable blend class in `src/model/wrappers.py` that
-reads the three `pois_p_*` columns from the feature row; a `train.py` candidate
-so the registry, `best_model.pkl` and metrics agree; a check of the
-explanations in `src/api` and `evaluate.py`, which would otherwise describe only
-the XGBoost half; and tests. No new features or migration.
+Adoption would need (read from the code, not built or tested):
+
+- A picklable blend class in `src/model/wrappers.py` holding the current XGBoost
+  model. It receives a plain array, so it must find `pois_p_*` by position in
+  `FEATURE_COLS`, and it should fall back to XGBoost alone if they are NaN.
+- A new `best_model.pkl`, plus registry entries for its name and scores.
+  `FEATURE_COLS` stays the same, so the feature-layout check in `model_store.py`
+  still passes. `Dockerfile.serve` already copies all of `src`.
+- A `train.py` candidate. Selection takes the lowest walk-forward mean, so adding
+  D1 there would probably make the next retrain select it. That step is adoption.
+- Tests, including pickle loading with the serving requirements.
+
+`top_factors` needs no change: it perturbs inputs through `predict_proba`.
+`evaluate.py` would use the slower KernelExplainer for an unknown class. No new
+features or migration.
 
 ## Limits
 
