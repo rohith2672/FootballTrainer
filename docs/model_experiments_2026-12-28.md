@@ -45,3 +45,16 @@ league is clearly worse (its mean difference above +0.003, or its own 95%
 interval entirely above zero). Known bias, stated now: the Poisson constants
 were tuned on these same folds, so group D is flattered by walk-forward. A D
 variant that passes is therefore not clean evidence by itself.
+
+### Amendment (before scoring)
+
+- Every variant is also reported on folds 2018-2024: in fold 2017 the model has
+  one season of training data, unlike the served model. If a pass disappears
+  without 2017, or comes only from group D, it is reported as "passes the gate
+  as written, adoption not recommended without clean data".
+- 13 variants: a max-statistic adjusted interval (same bootstrap draws) is
+  reported next to the plain 95% interval used by the gate.
+- If several pass: lowest mean; ties within noise go to the simpler one.
+- Holdout and fresh rows: calibrators and weights are fitted on the 8 dev folds'
+  out-of-fold predictions only. If nothing passes, no variant is scored on them.
+- The fresh set (matches after 2026-10-12) is a sanity check and decides nothing.
