@@ -8,7 +8,7 @@ Steps marked **Agent** can be handed back: ask Claude to "continue with TICKET-0
 
 | Step | Ticket | Who | Needs |
 |---|---|---|---|
-| 1. Accounts and key | 029 | You | An email address; no payment card |
+| 1. Accounts and key | 029 | You | An email address and your GitHub account |
 | 2. Secrets | 029 | You | Step 1 |
 | 3. Check team names | 030 | Agent | API key in `.env` |
 | 4. Load the database | 031 | Agent, your OK | Steps 2 and 3 |
@@ -20,13 +20,14 @@ Never paste a password or key into a chat, a commit or an issue. The repository 
 
 ## Step 1. Create accounts (029)
 
-- [ ] **football-data.org**: register for the free plan at
-      <https://www.football-data.org/client/register>. The key arrives by email.
-- [ ] **Neon** (<https://neon.com>): create a project on the free plan, PostgreSQL 17 or
-      newer, region **AWS US East (Ohio)**. That is close to the Render region in
+**Follow [account_setup_guide.md](account_setup_guide.md)**; it walks through steps 1 and 2 click
+by click. In short:
+
+- [ ] **football-data.org**: register for the free plan and save the API key.
+- [ ] **Neon**: create a free project in **AWS US East (Ohio)**, close to the Render region in
       `render.yaml`. If you prefer another region, change `region:` there **before** the
       first deploy; Render cannot change it afterwards.
-- [ ] **Render** (<https://render.com>): sign up. Do not connect the repository yet.
+- [ ] **Render**: sign up. Do not connect the repository yet.
 
 Limits were checked in December 2026; look at them again when you sign up.
 
@@ -97,6 +98,8 @@ Do not merge earlier: merging starts both schedules, and they fail without the s
 - [ ] In Render: **New > Blueprint**, connect this repository, branch `main`. It reads
       `render.yaml` and creates `footballtrainer-api` and `footballtrainer-web`.
 - [ ] Enter `DATABASE_URL` and `FOOTBALL_DATA_API_KEY` when asked.
+- [ ] **Credit the data source.** football-data.org's terms ask for "Football data provided by the
+      Football-Data.org API" somewhere visible on the site. It is not there yet; ask Claude to add it.
 - [ ] **Compare the two addresses Render assigns with `render.yaml`.** The file assumes
       `https://footballtrainer-api.onrender.com` and `https://footballtrainer-web.onrender.com`.
       If either differs, correct `VITE_API_URL` and `CORS_ORIGINS` there and push. Otherwise
