@@ -1121,6 +1121,23 @@ body::after {
   font-size: 0.85rem;
 }
 
+/* Incomplete but usable data, as opposed to a failure. */
+.inline-alert.is-warning {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+
+/* Shown when the first load is slow (the host may be waking up). */
+.waking-note {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.loader-container .waking-note {
+  text-align: center;
+}
+
 /* Text-style buttons inside copy. */
 .link-btn,
 .link-button {

@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import LogLossChart from './LogLossChart';
+import WakingNote from './WakingNote';
 import LeagueBadge from './icons/LeagueBadge';
 import { AlertIcon, ChartIcon, CheckIcon, CrossIcon, GlobeIcon } from './icons';
 import { useTrackRecord } from '../hooks/useTrackRecord';
 import { describeTrackRecordError } from '../api';
 import { ALL_LEAGUES, LEAGUES, leagueInfo } from '../lib/matches';
 import { DASH } from '../lib/explain';
+import { describeFirstLoadError } from '../lib/waking.js';
 import {
   DEFAULT_WEEKS,
   WEEK_OPTIONS,
@@ -259,7 +261,7 @@ function TrackRecord() {
 
   let body;
   if (!record && error) {
-    const { title, message } = describeTrackRecordError(error);
+    const { title, message } = describeFirstLoadError(error, describeTrackRecordError);
     body = (
       <div className="error-card" role="alert">
         <div className="error-icon"><AlertIcon size={40} /></div>
@@ -275,6 +277,7 @@ function TrackRecord() {
       <div className="loader-container" role="status" aria-live="polite">
         <div className="spinner-ring" aria-hidden="true"></div>
         <p className="loader-text">Loading track record…</p>
+        <WakingNote />
       </div>
     );
   } else {

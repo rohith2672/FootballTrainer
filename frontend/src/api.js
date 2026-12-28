@@ -4,6 +4,7 @@
 // "/api" (proxied by nginx). During `npm run dev` it falls back to the local
 // uvicorn server. An explicit empty string means "same origin".
 import { normalizeNews } from './lib/news.js';
+import { parsePartialFailure } from './lib/partialFailure.js';
 
 const DEFAULT_BASE = import.meta.env?.DEV ? 'http://localhost:8000' : '/api';
 export const API_BASE = String(import.meta.env?.VITE_API_URL ?? DEFAULT_BASE).replace(/\/+$/, '');
@@ -34,10 +35,12 @@ async function readDetail(response) {
 }
 
 /**
- * GET `path` and resolve to the parsed JSON body. Network failures and non-2xx
- * statuses are turned into ApiError; AbortError is rethrown untouched.
+ * GET `path` and resolve to `{ data, headers }` with the parsed JSON body.
+ * Network failures and non-2xx statuses are turned into ApiError; AbortError is
+ * rethrown untouched. There is deliberately no timeout: a sleeping host can
+ * take about a minute to answer.
  */
-async function getJson(path, { signal, params } = {}) {
+async function request(path, { signal, params } = {}) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params ?? {})) {
     if (value !== undefined && value !== null && value !== '') query.set(key, String(value));
@@ -68,23 +71,27 @@ async function getJson(path, { signal, params } = {}) {
   }
 
   try {
-    return await response.json();
+    return { data: await response.json(), headers: response.headers };
   } catch {
     throw new ApiError('parse', 'The prediction service returned an unreadable response.');
   }
 }
 
+/** GET `path` and resolve to the parsed JSON body only. */
+const getJson = async (path, options) => (await request(path, options)).data;
+
 const unexpected = () => new ApiError('parse', 'The prediction service returned an unexpected response.');
 const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /**
- * Fetch the upcoming fixtures. Resolves to an array (possibly empty).
+ * Fetch the upcoming fixtures. Resolves to `{ matches, failedLeagues }`: an
+ * array (possibly empty) and the codes of leagues the API could not load.
  * `team` (optional, canonical name) keeps only fixtures involving that team.
  */
 export async function fetchUpcoming({ signal, team } = {}) {
-  const data = await getJson('/upcoming', { signal, params: { team } });
+  const { data, headers } = await request('/upcoming', { signal, params: { team } });
   if (!Array.isArray(data)) throw unexpected();
-  return data;
+  return { matches: data, failedLeagues: parsePartialFailure(headers.get('X-Partial-Failure')) };
 }
 
 /** Path segment for a team name; names contain spaces, "&", "." and accents. */

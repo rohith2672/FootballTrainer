@@ -3,6 +3,8 @@ import { useNews } from '../hooks/useNews';
 import { useFavourites } from '../hooks/useFavourites';
 import { mentionedTeams, publicationAge } from '../lib/news';
 import { shortTeamName, teamHref } from '../lib/teams';
+import { mayBeWaking } from '../lib/waking.js';
+import WakingNote from './WakingNote';
 import { StarIcon } from './icons';
 import '../styles/favourites.css';
 import '../styles/news.css';
@@ -91,10 +93,15 @@ export default function News({ onOpenPicker }) {
         )}
       </div>
 
-      {loading && !data ? <p className="news-status" role="status">Loading football news…</p> : null}
+      {loading && !data ? (
+        <div className="news-status" role="status">
+          <p>Loading football news…</p>
+          <WakingNote />
+        </div>
+      ) : null}
       {error ? (
         <div className="inline-alert" role="alert">
-          <p><strong>Couldn’t load news.</strong> {articles.length ? 'Showing previously loaded headlines. ' : ''}Try refreshing shortly.</p>
+          <p><strong>Couldn’t load news.</strong> {articles.length ? 'Showing previously loaded headlines. ' : ''}{!data && mayBeWaking(error) ? 'The service may be waking up, which can take about a minute. ' : ''}Try refreshing shortly.</p>
         </div>
       ) : null}
       {!error && (unavailable || stale) ? (

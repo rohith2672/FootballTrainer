@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Dashboard from './components/Dashboard'
+import ErrorBoundary from './components/ErrorBoundary'
 import TrackRecord from './components/TrackRecord'
 import News from './components/News'
 import TeamPage from './components/TeamPage'
@@ -130,14 +131,19 @@ function App() {
       >
         {dashboardMounted ? (
           <div hidden={!isHome}>
-            <Dashboard routeHash={upcomingHash} onOpenPicker={openPicker} />
+            {/* Own boundary: the dashboard stays mounted, so its crash must not hide other pages. */}
+            <ErrorBoundary resetKey={`${isHome}|${upcomingHash}`}>
+              <Dashboard routeHash={upcomingHash} onOpenPicker={openPicker} />
+            </ErrorBoundary>
           </div>
         ) : null}
-        {route.view === 'trackRecord' ? <TrackRecord /> : null}
-        {route.view === 'news' ? <News onOpenPicker={openPicker} /> : null}
-        {route.view === 'team' ? (
-          <TeamPage key={route.team} name={route.team} onOpenPicker={openPicker} />
-        ) : null}
+        <ErrorBoundary resetKey={routeKey}>
+          {route.view === 'trackRecord' ? <TrackRecord /> : null}
+          {route.view === 'news' ? <News onOpenPicker={openPicker} /> : null}
+          {route.view === 'team' ? (
+            <TeamPage key={route.team} name={route.team} onOpenPicker={openPicker} />
+          ) : null}
+        </ErrorBoundary>
       </main>
       <TeamPicker open={pickerOpen} onClose={closePicker} />
     </div>

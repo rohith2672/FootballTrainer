@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import MatchCard from './MatchCard';
+import WakingNote from './WakingNote';
 import LeagueBadge from './icons/LeagueBadge';
 import { AlertIcon, GlobeIcon, InboxIcon, SearchIcon, StarIcon } from './icons';
 import { useUpcoming } from '../hooks/useUpcoming';
@@ -25,8 +26,10 @@ import {
   matchElementId,
   myTeamsFixtures,
 } from '../lib/dashboard';
+import { partialFailureNotice } from '../lib/partialFailure.js';
 import { shortTeamName, teamHref } from '../lib/teams';
 import { dashboardHash, parseDashboardFilters } from '../lib/routes.js';
+import { describeFirstLoadError } from '../lib/waking.js';
 import '../styles/favourites.css';
 
 const SORT_OPTIONS = [
@@ -42,6 +45,14 @@ const timeFormatter = new Intl.DateTimeFormat(undefined, {
   minute: '2-digit',
 });
 
+/** Why a followed team shows no fixtures; not stated as fact when leagues are missing. */
+function noTeamFixturesText(filtersActive, incomplete) {
+  const text = filtersActive
+    ? 'None of your teams have fixtures matching the current team and date filters.'
+    : 'None of your teams have upcoming fixtures in the covered window.';
+  return incomplete ? `${text} Some leagues couldn’t be loaded, so fixtures may be missing.` : text;
+}
+
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** Scroll a card into view and move focus to it (cards with an id are focusable). */
@@ -51,6 +62,22 @@ function jumpToCard(id) {
   const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   el.focus({ preventScroll: true });
+}
+
+/** The status element stays mounted so a notice that appears later is announced. */
+function PartialFailureNotice({ notice, onRetry, loading }) {
+  return (
+    <div className={notice ? 'inline-alert is-warning' : undefined}>
+      <span role="status">
+        {notice ? <><strong>{notice.title}.</strong> {notice.message}</> : null}
+      </span>
+      {notice ? (
+        <button type="button" className="btn" onClick={onRetry} disabled={loading} aria-busy={loading}>
+          {loading ? 'Retrying…' : 'Retry'}
+        </button>
+      ) : null}
+    </div>
+  );
 }
 
 function StatsBar({ stats, hasFavourites }) {
@@ -98,7 +125,7 @@ function StatsBar({ stats, hasFavourites }) {
   );
 }
 
-function MyTeamsSection({ teams, primary, fixtures, filtersActive, onOpenPicker, onShowAll }) {
+function MyTeamsSection({ teams, primary, fixtures, filtersActive, incomplete, onOpenPicker, onShowAll }) {
   const shown = fixtures.slice(0, PINNED_LIMIT);
   const more = fixtures.length - shown.length;
   return (
@@ -145,11 +172,7 @@ function MyTeamsSection({ teams, primary, fixtures, filtersActive, onOpenPicker,
         </div>
       ) : fixtures.length === 0 ? (
         <div className="my-teams-empty">
-          <p>
-            {filtersActive
-              ? 'None of your teams have fixtures matching the current team and date filters.'
-              : 'None of your teams have upcoming fixtures in the covered window.'}
-          </p>
+          <p>{noTeamFixturesText(filtersActive, incomplete)}</p>
         </div>
       ) : (
         <>
@@ -181,7 +204,7 @@ function MyTeamsSection({ teams, primary, fixtures, filtersActive, onOpenPicker,
  * buttons are hidden and the empty state points at the stars on match cards.
  */
 function Dashboard({ routeHash = '', onOpenPicker }) {
-  const { matches: rawMatches, loading, error, updatedAt, reload } = useUpcoming();
+  const { matches: rawMatches, failedLeagues, loading, error, updatedAt, reload } = useUpcoming();
   const { teams, primary } = useFavourites();
   const hasFavourites = teams.length > 0;
   const selectorRef = useRef(null);
@@ -289,12 +312,13 @@ function Dashboard({ routeHash = '', onOpenPicker }) {
       <div className="loader-container" role="status" aria-live="polite">
         <div className="spinner-ring" aria-hidden="true"></div>
         <p className="loader-text">Loading upcoming fixtures and predictions…</p>
+        <WakingNote />
       </div>
     );
   }
 
   if (!updatedAt && error) {
-    const { title, message } = describeError(error);
+    const { title, message } = describeFirstLoadError(error, describeError);
     return (
       <div className="error-card" role="alert">
         <div className="error-icon"><AlertIcon size={40} /></div>
@@ -337,18 +361,32 @@ function Dashboard({ routeHash = '', onOpenPicker }) {
     </div>
   ) : null;
 
+  const incomplete = failedLeagues.length > 0;
+  const partialBanner = (
+    <PartialFailureNotice
+      notice={partialFailureNotice(failedLeagues, {
+        requested: selectedLeague,
+        active: activeLeague === ALL_LEAGUES || myTeamsMode ? null : activeLeague,
+        empty: matches.length === 0,
+      })}
+      onRetry={reload}
+      loading={loading}
+    />
+  );
+
   if (matches.length === 0) {
     return (
       <div className="dashboard-container">
         {staleBanner}
+        {partialBanner}
         {refreshBar}
         <div className="empty-state">
           <div className="empty-icon"><InboxIcon size={44} /></div>
-          <h2>No fixtures scheduled</h2>
+          <h2>{incomplete ? 'No fixtures to show' : 'No fixtures scheduled'}</h2>
           <p>
-            The service responded but returned no upcoming fixtures. That usually means none are
-            scheduled in the covered window. If you expected some, the data provider may have been
-            unavailable — try refreshing in a minute.
+            {incomplete
+              ? 'Some leagues couldn’t be loaded, so there may be fixtures that are not listed here. Try again in a minute.'
+              : 'The service responded but returned no upcoming fixtures. That usually means none are scheduled in the covered window. If you expected some, the data provider may have been unavailable — try refreshing in a minute.'}
           </p>
         </div>
       </div>
@@ -362,6 +400,7 @@ function Dashboard({ routeHash = '', onOpenPicker }) {
   return (
     <div className="dashboard-container">
       {staleBanner}
+      {partialBanner}
 
       <div className="league-selector" id="league-selector" role="group" aria-label="League" ref={selectorRef}>
         <button
@@ -455,6 +494,7 @@ function Dashboard({ routeHash = '', onOpenPicker }) {
           primary={primary}
           fixtures={pinned}
           filtersActive={filtersActive}
+          incomplete={incomplete}
           onOpenPicker={onOpenPicker}
           onShowAll={() => setSelectedLeague(MY_TEAMS)}
         />
@@ -511,11 +551,7 @@ function Dashboard({ routeHash = '', onOpenPicker }) {
         <div className="empty-state">
           <div className="empty-icon"><StarIcon size={44} /></div>
           <h2>No fixtures for your teams</h2>
-          <p>
-            {filtersActive
-              ? 'None of your teams have fixtures matching the current team and date filters.'
-              : 'None of your teams have upcoming fixtures in the covered window.'}
-          </p>
+          <p>{noTeamFixturesText(filtersActive, incomplete)}</p>
           <button type="button" className="btn btn-primary" onClick={() => setSelectedLeague(ALL_LEAGUES)}>
             Show all leagues
           </button>

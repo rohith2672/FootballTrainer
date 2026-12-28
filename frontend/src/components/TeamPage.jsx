@@ -12,6 +12,8 @@ import RecentMatches from './team/RecentMatches';
 import SeasonCard from './team/SeasonCard';
 import TeamHeader from './team/TeamHeader';
 import TeamNews from './team/TeamNews';
+import { describeFirstLoadError } from '../lib/waking.js';
+import WakingNote from './WakingNote';
 import { Skeleton } from './team/common';
 import { AlertIcon, SearchIcon } from './icons';
 import '../styles/team.css';
@@ -19,7 +21,10 @@ import '../styles/team.css';
 function PageSkeleton({ name }) {
   return (
     <div className="team-page" aria-busy="true">
-      <div role="status" className="sr-only">Loading {name}…</div>
+      <div role="status">
+        <span className="sr-only">Loading {name}…</span>
+        <WakingNote />
+      </div>
       <header className="team-header">
         <h2 className="team-name">{name}</h2>
         <Skeleton lines={2} />
@@ -37,7 +42,7 @@ function PageSkeleton({ name }) {
 
 function PageError({ name, error, onRetry, onOpenPicker, loading }) {
   const notFound = isTeamNotFound(error);
-  const { title, message } = describeTeamError(error);
+  const { title, message } = describeFirstLoadError(error, describeTeamError);
   return (
     <div className="team-page">
       <div className="error-card team-error" role="alert">
