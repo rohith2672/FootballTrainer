@@ -55,7 +55,7 @@ database, ends without an error (an empty database prints no version):
 
 ## Step 3. Check team names (030, agent)
 
-30 names in `src/ingestion/team_names.py` were written from memory (marked `# ?`). A wrong
+29 names in `src/ingestion/team_names.py` were written from memory (marked `# ?`). A wrong
 one stores a club twice and distorts its rating, so this comes **before** loading data.
 
 - [ ] Agent compares every current-season club with the live API and fixes mismatches.
@@ -127,3 +127,6 @@ Actions tab.
    the test as written, but only on seasons its constants were tuned on. It was slightly
    worse on the holdout. The recommendation is to **leave the model alone** and compare
    again after a full season. Details: `docs/model_experiments_2026-12-28.md`.
+3. **Local branch `model-034`.** It holds the commits showing that the model variants were
+   declared before any was scored. Keep it if you want that evidence; the report itself is
+   already on `free-hosting`.
