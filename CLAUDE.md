@@ -1,5 +1,12 @@
 # Football Match Outcome Predictor — Claude Code Context
 
+## Newest context: ready to host (2026-12-28)
+
+Branch `free-hosting`, not pushed. Tickets 023-028, 034 and 035 are done; 029-033 wait
+for the user's accounts and approval. Start with `docs/your_remaining_tasks.md` and
+`docs/work_completed_2026-12-28.md`. `src/features/form.py` and `h2h.py`, mentioned in the
+old tickets below, were removed; `src/features/engine.py` is the only feature code.
+
 ## Newer context: team analysis, favourites, UI polish and model v2 (2026-10-20)
 
 Branch `codex`, commits `53afd06..7d55279` (not pushed). `MEMORY.md` has the full
@@ -18,7 +25,6 @@ handoff (verification run, gaps, follow-ups). In short:
   prior 1.0712, uniform 1.0986. See `docs/model_experiments_2026-10-20.md`.
 - The retrained `model_registry.json` has no `bookmaker*` keys, so the note below
   about legacy keys is out of date (the read-time filter is now a no-op).
-- `docs/api_contract.md` still lists the old Elo constants; the code is authoritative.
 
 ## Newer context: bookmaker comparison removed (2026-10-20)
 
@@ -464,6 +470,28 @@ Write `README.md` covering:
   stored predictions (migration `0003`), `/track-record`, real `/health`.
 - **022 UI:** filters/refresh/a11y, honest no-prediction cards, explanation panel,
   track-record page, nginx `/api` proxy.
+
+---
+
+### TICKET-023 to TICKET-035: free hosting, defects and backlog (2026-12-28)
+
+| Ticket | Status |
+|---|---|
+| 023 Untrack the old agent worktree | DONE |
+| 024 Backend: fail fast upstream, 503 on DB errors, date check | DONE |
+| 025 Frontend: failed-league notice, waking note, error boundary | DONE |
+| 026 Backlog: `current` flag, constraint name, Node 24, unused code | DONE |
+| 027 `render.yaml` and hosting docs | DONE (not yet deployed) |
+| 028 PostgreSQL rehearsal | DONE |
+| 029 Accounts and secrets | TODO, user |
+| 030 Verify team names against the live API | TODO, needs 029 |
+| 031 Load Neon | TODO, needs 030 and user approval |
+| 032 Merge to `main` | TODO, needs 031 and user approval |
+| 033 Deploy on Render | TODO, user, needs 032 |
+| 034 Premier League and draws experiment | DONE, nothing adopted |
+| 035 Handoff documents | DONE |
+
+Steps: `docs/your_remaining_tasks.md`.
 
 ---
 

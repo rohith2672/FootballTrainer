@@ -1,8 +1,27 @@
 # FootballTrainer session handoff
 
-Last updated: 2026-10-20 (evening).
+Last updated: 2026-12-28.
 
-## Current handoff: team analysis, favourites, UI polish and model v2 (2026-10-20)
+## Current handoff: ready to host (2026-12-28)
+
+Branch `free-hosting` (from `dev` at `a014d9e`); tickets 023-028, 034 and 035 are
+committed locally, not pushed. Read these first:
+
+- `docs/work_completed_2026-12-28.md`: changes, test results, what is not verified.
+- `docs/your_remaining_tasks.md`: tickets 029-033, blocked on the user's Neon, Render
+  and football-data.org accounts. `.env` still holds placeholders.
+
+Order matters: team names (030) before the Neon load (031), both before merging to
+`main` (032), because merging starts the schedules. Render deploys last (033).
+
+- API requests fail fast on football-data.org (`api_client.use_fail_fast()`, set per
+  request in `main.py`); jobs keep waiting and retrying. Thread pools must copy the context.
+- The served model is unchanged. The Poisson blend was not adopted; freeze it and
+  compare on matches after 2026-12-21 (`docs/model_experiments_2026-12-28.md`).
+- A disposable PostgreSQL 18 cluster (binaries in `C:/Program Files/PostgreSQL/18/bin`)
+  runs every PG test without Docker; set `TEST_DATABASE_URL`.
+
+## Previous handoff: team analysis, favourites, UI polish and model v2 (2026-10-20)
 
 Branch `codex`, commits `53afd06..7d55279` plus this docs commit (see
 `git log --oneline 888dc66..HEAD`). Nothing pushed. Plan:
@@ -71,12 +90,7 @@ Preserve the untracked `TEST_REPORT_2026-10-15.md`.
 
 ### Known issues and follow-ups
 
-- `docs/api_contract.md` "Team analysis" still describes the old Elo (K=20,
-  25 % season regression, fixed home advantage 60). Code is K=14, 0.05,
-  per-league online home advantage. Update the contract.
-- Team picker cannot tag relegated teams; needs a backend `current` flag in
-  `/teams/index`. Relegated sides may keep a rank early in a season until
-  promoted sides have played.
+- *(Fixed since: the contract's Elo constants in `9a7a400`, the picker's `current` flag in TICKET-026.)*
 - Draws are never the argmax; PL holdout did not improve (1.0356).
 - Model-v2 scratch material is in the session temp scratchpad and is **not
   durable**: `.../scratchpad/backup_pre_model_merge/` (previous artifacts and

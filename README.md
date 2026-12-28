@@ -294,7 +294,8 @@ Only headline metadata and links are stored; news never feeds the model.
 | News refresh | `.github/workflows/news.yml` (replaces the Compose `news-worker`) |
 
 Accounts, secrets, first data load, merge and deploy are listed step by step in
-[docs/your_remaining_tasks.md](docs/your_remaining_tasks.md). Three rules matter:
+[docs/your_remaining_tasks.md](docs/your_remaining_tasks.md); finished work is in
+[docs/work_completed_2026-12-28.md](docs/work_completed_2026-12-28.md). Three rules matter:
 
 - Load the history once with `python -m src.ingestion.ingest`; the daily job only
   refreshes the current season.
@@ -330,17 +331,19 @@ registry and model files. With Docker the UI is at
 FootballTrainer/
 ├── alembic/versions/          # 0001 initial, 0002 multi-league matches, 0003 predictions, 0004 news
 ├── data/                      # raw/couk CSVs, processed/features.csv and reports (git-ignored)
-├── docs/                      # api_contract.md, model_experiments_2026-10-20.md
+├── docs/                      # API contract, model experiments, completed work, remaining tasks
 ├── src/
 │   ├── database.py, models.py, db_url.py
 │   ├── ingestion/             # api_client, csv_history, team_names, seasons, upsert, ingest, refresh
 │   ├── features/              # engine, elo, columns, build_dataset
 │   ├── model/                 # train, evaluate, wrappers, baselines, scoring, artifacts/
 │   ├── api/                   # main, serving, upcoming, track_record, teams, team_stats, history_cache, news, store
+│   ├── jobs/                  # preflight, daily (scheduled by GitHub Actions)
 │   └── news/                  # feed, service, worker
 ├── frontend/                  # React + Vite app (components, hooks, lib, styles), nginx Dockerfile
 ├── tests/                     # pytest suite
 ├── Dockerfile, docker-compose.yml, entrypoint.sh
+├── render.yaml, Dockerfile.serve, requirements-serve.txt   # free hosting
 └── requirements.txt, .env.example
 ```
 
@@ -352,6 +355,6 @@ FootballTrainer/
   log-loss (1.036) did not improve with model v2.
 - **No injury, lineup or transfer data.**
 - **Retraining is manual**; run the refresh, rebuild and train steps to update.
-- The team picker cannot yet mark relegated teams, and a relegated side can keep a
-  league rank early in a season until promoted sides have played.
+- Early in a season a relegated side can keep its league rank and `current` flag until
+  promoted sides have played.
 - Odds stay unused by design.
