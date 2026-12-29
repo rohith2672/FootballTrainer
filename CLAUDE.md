@@ -502,3 +502,4 @@ Steps: `docs/your_remaining_tasks.md`.
 3. **Upserts over inserts** — all DB writes must be idempotent (safe to re-run).
 4. **Environment variables only** — no hardcoded credentials anywhere.
 5. **One ticket at a time** — complete and verify each ticket before starting the next.
+6. **Timestamp every entry** — each new or updated entry in `CLAUDE.md` or `MEMORY.md` (context section, ticket, status change, rule) must carry the local date, time and UTC offset, as `YYYY-MM-DD HH:MM ±HH:MM`. Take it from the system clock; never guess it. Leave older date-only entries as they are. (Added 2026-12-29 12:28 -05:00)
