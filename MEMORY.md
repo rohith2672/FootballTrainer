@@ -1,11 +1,11 @@
 # FootballTrainer session handoff
 
-Last updated: 2026-12-28.
+Last updated: 2026-12-29 12:29 -05:00.
 
 ## Current handoff: ready to host (2026-12-28)
 
 Branch `free-hosting` (from `dev` at `a014d9e`); tickets 023-028, 034 and 035 are
-committed locally, not pushed. Read these first:
+committed and on GitHub, not merged to `main` or deployed (updated 2026-12-29 12:29 -05:00). Read these first:
 
 - `docs/work_completed_2026-12-28.md`: changes, test results, what is not verified.
 - `docs/your_remaining_tasks.md`: tickets 029-033, blocked on the user's Neon, Render
@@ -24,7 +24,7 @@ Order matters: team names (030) before the Neon load (031), both before merging 
 ## Previous handoff: team analysis, favourites, UI polish and model v2 (2026-10-20)
 
 Branch `codex`, commits `53afd06..7d55279` plus this docs commit (see
-`git log --oneline 888dc66..HEAD`). Nothing pushed. Plan:
+`git log --oneline 888dc66..HEAD`). Since pushed (updated 2026-12-29 12:29 -05:00). Plan:
 `C:/Users/rohit/.claude/plans/go-through-the-relevant-recursive-iverson.md`
 (team analysis + favourites -> UI polish -> model accuracy; all three done).
 Preserve the untracked `TEST_REPORT_2026-10-15.md`.
@@ -65,7 +65,8 @@ Preserve the untracked `TEST_REPORT_2026-10-15.md`.
   written), EWMA form, congestion, league one-hots. The model still never
   argmax-predicts a draw. Elo values shown in the UI shifted (Arsenal
   1680.3 -> 1746.2). Details: `docs/model_experiments_2026-10-20.md`.
-- Artifacts (gitignored) are installed in `src/model/artifacts`; the committed
+- Artifacts are installed in `src/model/artifacts`. `best_model.pkl` has been committed since
+  `1b549d0`; other pickles stay gitignored (updated 2026-12-29 12:29 -05:00). The committed
   `model_registry.json` matches them and no longer has `bookmaker*` keys.
   `data/processed/features.csv` rebuilt (18,234 rows).
 

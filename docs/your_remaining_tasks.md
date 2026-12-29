@@ -1,7 +1,8 @@
 # Your remaining tasks
 
 The code is ready to go live. What is left needs your accounts, your keys or your
-approval. Do the steps **in this order**. Nothing has been pushed, merged or deployed.
+approval. Do the steps **in this order**. The `free-hosting` branch
+is on GitHub; nothing has been merged or deployed (updated 2026-12-29 12:29 -05:00).
 
 Steps marked **Agent** can be handed back: ask Claude to "continue with TICKET-030"
 (and so on) once the step before it is done.
@@ -83,7 +84,7 @@ replace this step.
 
 ## Step 5. Push and merge to `main` (032, agent with your OK)
 
-- [ ] Push `free-hosting` and open a pull request to `main`.
+- [ ] Push any newer commits on `free-hosting` and open a pull request to `main`.
 - [ ] You approve and merge.
 
 Do not merge earlier: merging starts both schedules, and they fail without the secrets.
@@ -130,6 +131,6 @@ Actions tab.
    the test as written, but only on seasons its constants were tuned on. It was slightly
    worse on the holdout. The recommendation is to **leave the model alone** and compare
    again after a full season. Details: `docs/model_experiments_2026-12-28.md`.
-3. **Local branch `model-034`.** It holds the commits showing that the model variants were
+3. **Branch `model-034`** (local and on GitHub). It holds the commits showing that the model variants were
    declared before any was scored. Keep it if you want that evidence; the report itself is
    already on `free-hosting`.

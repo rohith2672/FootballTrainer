@@ -1,5 +1,8 @@
 # Test report: offline run of the uncommitted `dev` tree (2026-10-15)
 
+> **Historical snapshot.** Many defects below have since been fixed, so do not treat them as open.
+> For the latest results see `docs/work_completed_2026-12-28.md`. (Note added 2026-12-29 12:29 -05:00)
+
 Scheduled task `footballtrainer-offline-test-run`, executing the plan in
 `~/.claude/plans/prepare-a-plan-to-luminous-cocoa.md` (Steps 0–7).
 

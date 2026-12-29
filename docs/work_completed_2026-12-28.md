@@ -1,7 +1,7 @@
 # Work completed, 2026-12-28
 
-Tickets 023-028, 034 and 035, on local branch `free-hosting`. Nothing was pushed, merged
-or deployed. What is left for you: [your_remaining_tasks.md](your_remaining_tasks.md).
+Tickets 023-028, 034 and 035, on branch `free-hosting`. The branch is on GitHub; nothing
+was merged or deployed (updated 2026-12-29 12:29 -05:00). What is left for you: [your_remaining_tasks.md](your_remaining_tasks.md).
 
 | Ticket | Commit | Result |
 |---|---|---|

@@ -1,16 +1,32 @@
-# React + Vite
+# FootballTrainer dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite front end for the FootballTrainer API: upcoming predictions, team pages,
+track record and news. Features and the full setup are in the [main README](../README.md).
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Needs Node.js 24 (the version used for hosting) and the API running on port 8000.
 
-## React Compiler
+```bash
+npm ci
+npm run dev      # http://localhost:5173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Command | What it does |
+|---|---|
+| `npm test` | Node unit tests in `tests/` |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serves the production build locally |
 
-## Expanding the ESLint configuration
+`VITE_API_URL` sets the API address and is fixed at build time. Without it, `npm run dev`
+calls `http://localhost:8000` and builds call `/api`, which nginx proxies in the Docker image.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Layout
+
+- `src/components/`: pages and UI parts
+- `src/hooks/`: data loading, routing, theme and favourites
+- `src/lib/`: logic without React, covered by the tests
+- `src/styles/`, `src/index.css`: styles and design tokens
+
+The API contract is in [docs/api_contract.md](../docs/api_contract.md).

@@ -2,14 +2,15 @@
 
 ## Newest context: ready to host (2026-12-28)
 
-Branch `free-hosting`, not pushed. Tickets 023-028, 034 and 035 are done; 029-033 wait
+Updated 2026-12-29 12:29 -05:00: branch `free-hosting` is on GitHub but not merged to `main` or
+deployed. Tickets 023-028, 034 and 035 are done; 029-033 wait
 for the user's accounts and approval. Start with `docs/your_remaining_tasks.md` and
 `docs/work_completed_2026-12-28.md`. `src/features/form.py` and `h2h.py`, mentioned in the
 old tickets below, were removed; `src/features/engine.py` is the only feature code.
 
 ## Newer context: team analysis, favourites, UI polish and model v2 (2026-10-20)
 
-Branch `codex`, commits `53afd06..7d55279` (not pushed). `MEMORY.md` has the full
+Branch `codex`, commits `53afd06..7d55279` (since pushed; updated 2026-12-29 12:29 -05:00). `MEMORY.md` has the full
 handoff (verification run, gaps, follow-ups). In short:
 
 - API: `/teams/index`, `/teams/{name}`, `/teams/{name}/matches`,
@@ -75,8 +76,10 @@ their validation results have not been rerun in this session.
   branches and prepared documentation; it did not validate or change application code.
 
 ## Project Overview
-An end-to-end ML pipeline that predicts Premier League match outcomes (Home Win / Draw / Away Win)
-using historical match data, feature engineering, and an XGBoost classifier served via FastAPI.
+An end-to-end ML pipeline that predicts match outcomes (Home Win / Draw / Away Win) for the
+Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and Champions League, using historical match
+data, one point-in-time feature engine, and an XGBoost classifier served via FastAPI to a React
+dashboard. (Updated 2026-12-29 12:29 -05:00)
 
 ## Tech Stack
 - **Data**: football-data.org API, PostgreSQL, SQLAlchemy, Alembic
@@ -87,6 +90,8 @@ using historical match data, feature engineering, and an XGBoost classifier serv
 - **Infra**: Docker, docker-compose, python-dotenv
 
 ## Folder Structure
+Original plan, kept for history. The current layout is in `README.md`. (Updated 2026-12-29 12:29 -05:00)
+
 ```
 football-predictor/
 ├── data/
